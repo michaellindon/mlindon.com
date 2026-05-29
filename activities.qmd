@@ -78,7 +78,7 @@ title: ""
     <div class="pub-body">
       <div class="pub-title">ERCIM News</div>
       <div class="pub-meta">Special Issue: <em>E-Values: Statistical Testing for the 21st Century</em></div>
-      <div class="pub-meta">Article: Title TBD <span class="tag tag-mag">Magazine</span></div>
+      <div class="pub-meta">Article: <em>Anytime-Valid Testing in the Age of AI-Assisted Software Development</em> <span class="tag tag-mag">Magazine</span></div>
     </div>
   </div>
 

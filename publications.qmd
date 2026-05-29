@@ -22,7 +22,7 @@ title: ""
   <div class="pub-entry">
     <div class="pub-year">2026</div>
     <div class="pub-body">
-      <div class="pub-title">Title TBD</div>
+      <div class="pub-title">Anytime-Valid Testing in the Age of AI-Assisted Software Development</div>
       <div class="pub-meta">M. Lindon &middot; <em>ERCIM News, Special Issue: E-Values: Statistical Testing for the 21st Century</em> <span class="tag tag-mag">Magazine</span></div>
     </div>
   </div>
