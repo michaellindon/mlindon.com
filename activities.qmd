@@ -51,7 +51,8 @@ title: ""
     <div class="pub-body">
       <div class="pub-title"><a href="https://icml.cc/">ICML 2026</a></div>
       <div class="pub-meta">COEX Convention Center, Seoul, South Korea · Jul 6–11</div>
-      <div class="pub-meta">Paper: <a href="https://arxiv.org/abs/2603.25971"><em>Anytime-Valid Inference Under Outcome Delay: A Design-Based Approach</em></a></div>
+      <div class="pub-meta">Paper: <a href="https://proceedings.mlr.press/v306/lindon26a.html"><em>Design-Based Anytime-Valid Inference for Randomized Experiments with Delayed Outcomes and Staggered Entry</em></a></div>
+      <div class="pub-meta"><a href="https://icml.cc/virtual/2026/poster/65233">Poster</a></div>
     </div>
   </div>
 
@@ -74,11 +75,11 @@ title: ""
   </div>
 
   <div class="pub-entry">
-    <div class="act-date">2026</div>
+    <div class="act-date">Jul 2026</div>
     <div class="pub-body">
-      <div class="pub-title">ERCIM News</div>
+      <div class="pub-title"><a href="https://ercim-news.ercim.eu/en145">ERCIM News 145</a></div>
       <div class="pub-meta">Special Issue: <em>E-Values: Statistical Testing for the 21st Century</em></div>
-      <div class="pub-meta">Article: <em>Anytime-Valid Testing in the Age of AI-Assisted Software Development</em> <span class="tag tag-mag">Magazine</span></div>
+      <div class="pub-meta">Article: <a href="https://ercim-news.ercim.eu/en145/special/anytime-valid-testing-in-the-age-of-ai-assisted-software-development"><em>Anytime-Valid Testing in the Age of AI-Assisted Software Development</em></a> <span class="tag tag-mag">Magazine</span></div>
     </div>
   </div>
 
@@ -106,7 +107,7 @@ title: ""
     <div class="pub-body">
       <div class="pub-title"><a href="https://sites.google.com/stern.nyu.edu/ttic-d3p-workshop-2024/home">TTIC Workshop on Sequential Data-Driven Decision-Making</a></div>
       <div class="pub-meta">Toyota Technological Institute at Chicago, Chicago, IL · Aug 26–28</div>
-      <div class="pub-meta">Invited talk</div>
+      <div class="pub-meta">Invited talk: <em>Anytime-Valid Continuous-Time Confidence Processes for Arrival Processes</em></div>
     </div>
   </div>
 
