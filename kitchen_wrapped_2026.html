@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kitchen Wrapped 2026</title>
+<meta name="claude:search" content="A year-end recap of home-cooked dinners in the style of a music-streaming year in review, printed like a risograph zine. Swipe through story cards of cooking stats, then explore a zoomable bird's-eye dinner table where every meal is a hand-drawn plate you can click. Includes an ingredient almanac and a spinning lazy Susan that suggests tonight's dinner.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Young+Serif&family=Courier+Prime:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday celebration: warm, cheeky, a little proud
+   IDEA a risograph-printed kitchen zine: flat ink fields, grain, slightly off-register plates
+   PICTURE every dinner as a hand-drawn plate, seen from above on a blue gingham tablecloth
+   COLOUR riso inks: fluorescent pink, blue, sunflower, green, mint, plum on warm paper; midnight ink for text
+   TYPE Archivo expanded for poster headlines, Young Serif for dish names, Courier Prime for the receipt
+   LAYOUT story deck fills the first screen; table, almanac and lazy Susan follow as full-width bands */
+:root{color-scheme:light;--paper:#fffaf2;--ink:#1c1733;--pink:#ff48b0;--blue:#0078bf;--sun:#ffb511;--yellow:#ffe800;--green:#00a95c;--mint:#82d8d5;--plum:#914e72;--orange:#ff6c2f;--red:#f15060;--mid:#2a2540;--disp:'Archivo','Arial Narrow',system-ui,sans-serif;--serif:'Young Serif',Georgia,serif;--grain:none}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--disp);font-variation-settings:"wdth" 100;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3{margin:0;font-weight:800;font-variation-settings:"wdth" 112;line-height:1.04;letter-spacing:-.02em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.band{padding:clamp(36px,5vw,72px) max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.grain{background-image:var(--grain)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.mast{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 24px;padding:14px max(5vw,16px);background:var(--ink);color:var(--paper)}
+.mast b{font-family:var(--serif);font-weight:400;font-size:19px}
+.mast nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.mast a{color:var(--paper);text-decoration:none;font-size:15px;opacity:.85}
+.mast a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+</style>
+<header class="mast">
+  <b>Jenny &amp; Michael's kitchen, 2026</b>
+  <nav aria-label="Sections"><a href="#wrapped">Wrapped</a><a href="#table">The table</a><a href="#almanac">Almanac</a><a href="#tonight">What's for dinner?</a></nav>
+</header>
+
+<style>
+.deck{position:relative;background:var(--ink)}
+.bars{position:absolute;z-index:3;top:14px;left:max(5vw,16px);right:max(5vw,16px);display:flex;gap:5px;pointer-events:none}
+.bars{color:var(--ink)}
+.bars i{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,currentColor 28%,transparent);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:currentColor;transition:width .35s}
+.bars i.on b{width:100%}
+.track{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;outline:none}
+.track::-webkit-scrollbar{display:none}
+.card{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;position:relative;overflow:hidden;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:clamp(20px,3vw,48px);min-height:clamp(560px,calc(100svh - 54px),800px);padding:clamp(52px,6vw,76px) clamp(20px,5vw,72px) clamp(76px,8vw,96px);background-color:var(--c);color:var(--k,var(--ink));background-image:var(--grain)}
+.card .tx{display:grid;gap:18px;align-content:center;max-width:34em}
+.card h2{font-size:clamp(34px,4.6vw,60px)}
+.card p{font-size:clamp(16px,1.35vw,18px);max-width:32em}
+.big{font-size:clamp(84px,13vw,176px);font-weight:900;font-variation-settings:"wdth" 125;line-height:.86;letter-spacing:-.04em;text-shadow:.04em .03em 0 var(--mis)}
+.pic{position:relative;min-height:0}
+.note{font-size:14px;opacity:.85}
+.dnav{position:absolute;z-index:3;right:max(5vw,16px);bottom:18px;display:flex;align-items:center;gap:10px;color:#fff}
+.dnav button{width:46px;height:46px;border-radius:50%;border:2px solid currentColor;background:rgba(28,23,51,.55);color:#fff;font-size:20px;line-height:1}
+.dnav span{font-size:14px;min-width:4.5em;text-align:center;font-variant-numeric:tabular-nums;background:rgba(28,23,51,.55);padding:4px 10px;border-radius:20px}
+@media(max-width:760px){.card{grid-template-columns:minmax(0,1fr);align-content:start;gap:26px}.card .tx{align-content:start}}
+/* card internals */
+.fan{position:relative;aspect-ratio:1/1;width:100%;max-height:68svh;margin-inline:auto}
+.fan>div{position:absolute;filter:drop-shadow(0 0 0 transparent)}
+.cal{display:grid;gap:7px}
+.cr{display:grid;grid-template-columns:2.6em minmax(0,1fr) 2em;align-items:center;gap:10px;font-size:14px}
+.cr div{display:flex;flex-wrap:wrap;gap:clamp(4px,.55vw,7px)}
+.cr i{width:clamp(10px,1.25vw,16px);aspect-ratio:1;border-radius:50%;background:var(--c);box-shadow:0 0 0 2px var(--paper),0 0 0 3.2px rgba(28,23,51,.55)}
+.cr b{text-align:right;font-variant-numeric:tabular-nums}
+.leg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;margin-top:12px}
+.leg span{display:inline-flex;align-items:center;gap:6px}
+.leg i{width:11px;height:11px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px rgba(28,23,51,.55)}
+.rk{display:grid;gap:5px}
+.rk div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 2em;align-items:center;gap:10px;font-size:15px}
+.rk s{text-decoration:none;display:block;height:16px;border-radius:2px;background:var(--ink)}
+.rk .as s{background:var(--red)}
+.rk b{text-align:right;font-variant-numeric:tabular-nums}
+.jars{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 14px}
+.jar{display:grid;justify-items:center;gap:4px;font-size:14px;text-align:center;line-height:1.2}
+.jar svg{width:100%;max-width:92px;height:auto}
+.fil{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:14px 8px}
+.fil div{display:grid;justify-items:center;font-size:13px;gap:2px}
+.fil svg{width:100%;max-width:84px}
+.tie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);text-align:center}
+.tie svg{width:100%;max-width:250px}
+.tie h3{font-family:var(--serif);font-weight:400;font-size:clamp(18px,2vw,24px);margin:6px 0 10px}
+.mo{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;max-width:260px;margin:0 auto}
+.mo span{aspect-ratio:1;border:1.5px solid rgba(255,250,242,.55);border-radius:2px;font-size:10px;display:grid;place-items:center;color:rgba(255,250,242,.7)}
+.mo span.y{background:var(--y);border-color:var(--y);color:var(--ink);font-weight:700}
+.glow{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;position:relative}
+.glow::before{content:"";position:absolute;left:10%;right:10%;top:clamp(34px,5vw,60px);height:3px;background:var(--ink)}
+.glow div{position:relative;display:grid;align-content:start;justify-items:center;text-align:center;gap:6px;font-size:14px;line-height:1.25}
+.glow svg{width:100%;max-width:128px}
+.glow b{font-size:15px}
+.sea{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(3px,.6vw,8px);align-items:stretch}
+.sea>div{display:grid;grid-template-rows:auto auto auto;gap:4px;justify-items:center}
+.sea .up,.sea .dn{display:flex;flex-direction:column;gap:3px;align-items:center;width:100%}
+.sea .up{justify-content:flex-end}
+.sea i{display:block;width:min(100%,22px);height:22px;flex:none;border-radius:50%}
+.sea .up i{background:var(--green)}
+.sea .dn i{background:#8a4a2b}
+.sea em{font-style:normal;font-size:13px;border-block:2px solid var(--ink);width:100%;text-align:center;padding:2px 0}
+.units{display:flex;flex-wrap:wrap;gap:4px}
+.units i{width:clamp(12px,1.55vw,19px);aspect-ratio:1;border-radius:3px;background:var(--c)}
+.uniq{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:18px;align-items:center}
+.uniq svg{width:100%}
+.ru{display:grid;gap:14px}
+@media(max-width:760px){.uniq{grid-template-columns:minmax(0,1fr)}.uniq>svg{max-width:240px;margin:0 auto}}
+.ru div{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;line-height:1.3}
+.ru b{display:block;font-family:var(--serif);font-weight:400;font-size:16px}
+.rcpt{font:15px/1.5 'Courier Prime',ui-monospace,monospace;background:#fffdf7;color:#222;padding:26px 24px 34px;max-width:390px;width:100%;margin:0 auto;transform:rotate(-1.6deg);box-shadow:6px 8px 0 rgba(28,23,51,.35);-webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) bottom/16px 51% repeat-x,linear-gradient(#000 0 0) top/100% 50% no-repeat}
+.rcpt h3{font:700 18px/1.2 'Courier Prime',monospace;text-align:center;letter-spacing:0}
+.rcpt .c{text-align:center;font-size:13px}
+.rcpt hr{border:0;border-top:2px dashed #888;margin:12px 0}
+.rcpt div{display:flex;justify-content:space-between;gap:12px}
+.rcpt div span:last-child{white-space:nowrap}
+.sum{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 26px;background:var(--paper);color:var(--ink);padding:clamp(20px,3vw,34px);box-shadow:8px 8px 0 var(--ink);transform:rotate(.8deg)}
+.sum h3{font-size:15px;font-weight:700;font-variation-settings:"wdth" 100;letter-spacing:0;margin-bottom:6px}
+.sum ol{margin:0;padding-left:1.4em;font-family:var(--serif);font-size:clamp(16px,1.6vw,19px);line-height:1.45}
+.sum .n{font-size:clamp(36px,4.6vw,56px);font-weight:900;font-variation-settings:"wdth" 125;line-height:1}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:30px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);font-weight:700;text-decoration:none;font-size:16px}
+.btn[hidden]{display:none}
+.btn.o{background:transparent;color:inherit;border-color:currentColor}
+</style>
+<section id="wrapped" class="deck" aria-roledescription="carousel" aria-label="Kitchen Wrapped story">
+  <div class="bars" id="bars"></div>
+  <div class="track" id="track" tabindex="0" aria-live="polite"></div>
+  <div class="dnav"><button id="prev" aria-label="Previous card">&#8592;</button><span id="pos">1 / 12</span><button id="next" aria-label="Next card">&#8594;</button></div>
+</section>
+
+<style>
+#table{background:var(--mid);color:var(--paper)}
+.th{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:22px}
+.th h2{font-size:clamp(34px,4vw,52px)}
+.th p{max-width:36em;opacity:.9}
+.ctl{display:grid;gap:12px}
+.srch{display:flex;gap:8px}
+.srch input{flex:1;font:16px var(--disp);padding:12px 16px;border-radius:30px;border:2px solid rgba(255,250,242,.5);background:rgba(255,250,242,.08);color:var(--paper);min-height:46px}
+.srch input::placeholder{color:rgba(255,250,242,.6)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:thin}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 13px;border-radius:20px;border:1.5px solid rgba(255,250,242,.4);background:transparent;color:var(--paper);font-size:14px;white-space:nowrap}
+.chip i{width:10px;height:10px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px var(--paper)}
+.chip[aria-pressed=true]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.cnt{font-size:14px;opacity:.85;font-variant-numeric:tabular-nums}
+@media(max-width:760px){.th{grid-template-columns:minmax(0,1fr)}}
+.vp{position:relative;height:clamp(460px,80svh,860px);overflow:hidden;border-radius:6px;background:#5b3c2a;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;box-shadow:inset 0 0 0 6px #4a2f20}
+.vp.drag{cursor:grabbing}
+.stage{position:absolute;left:0;top:0;transform-origin:0 0;background-color:#f9f6ef;background-image:var(--grain),linear-gradient(90deg,rgba(0,120,191,.17) 50%,transparent 50%),linear-gradient(rgba(0,120,191,.17) 50%,transparent 50%);background-size:auto,72px 72px,72px 72px;box-shadow:0 0 0 14px #f4efe4,0 0 0 16px rgba(0,120,191,.4),0 30px 60px rgba(0,0,0,.4)}
+.stain{position:absolute;inset:0;pointer-events:none}
+.pl{position:absolute;width:128px;height:128px;padding:0;border:0;background:none;border-radius:50%;transition:opacity .25s,transform .25s}
+.pl svg{display:block;width:100%;height:100%}
+.pl:hover{transform:scale(1.07)}
+.pl.dim{opacity:.13}
+.pl.sel{z-index:2}
+.pl.sel::after{content:"";position:absolute;inset:-7px;border-radius:50%;border:4px solid var(--pink)}
+.pl .lb{position:absolute;left:50%;top:100%;transform:translate(-50%,-4px);width:134px;font:12.5px/1.15 var(--serif);color:var(--ink);background:rgba(255,250,242,.92);padding:3px 6px;border-radius:4px;opacity:0;pointer-events:none;transition:opacity .2s;text-align:center}
+.near .pl .lb{opacity:1}
+.near .pl.dim .lb{opacity:0}
+.pc{position:absolute;width:330px;padding:16px 22px 18px;background:#fffdf7;color:var(--ink);box-shadow:5px 6px 0 rgba(28,23,51,.22);border-top:6px solid var(--c);transform:rotate(var(--r));cursor:pointer;border-radius:2px}
+.pc b{display:block;font:400 62px/1 var(--serif)}
+.pc span{font-size:24px;line-height:1.2;display:block;margin-top:4px}
+.zb{position:absolute;left:12px;bottom:12px;display:flex;gap:6px;z-index:4}
+.zb button{width:44px;height:44px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font-size:22px;font-weight:700;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.zb button.w{width:auto;padding:0 16px;font-size:14px;border-radius:22px}
+.hint{position:absolute;inset:0;display:grid;place-items:center;background:rgba(28,23,51,.55);color:var(--paper);font-size:20px;font-weight:700;opacity:0;pointer-events:none;transition:opacity .3s;z-index:5;text-align:center;padding:20px}
+.hint.on{opacity:1}
+.dr{position:absolute;top:10px;right:10px;bottom:10px;width:min(380px,calc(100% - 20px));background:var(--paper);color:var(--ink);border-radius:6px;box-shadow:-6px 6px 0 rgba(0,0,0,.25);transform:translateX(calc(100% + 30px));transition:transform .35s cubic-bezier(.2,.8,.2,1);z-index:6;overflow-y:auto;overscroll-behavior:contain;cursor:auto;touch-action:pan-y;background-image:var(--grain)}
+.dr.open{transform:none}
+.dr .x{position:sticky;top:8px;float:right;margin:8px 8px 0 0;width:44px;height:44px;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:22px;z-index:1}
+.dr .hd{padding:14px 22px 0;text-align:center}
+.dr .hd svg{width:min(240px,70%);height:auto;margin:4px auto 0;display:block}
+.dr .bd{padding:6px 22px 24px;display:grid;gap:14px}
+.dr h3{font:400 26px/1.15 var(--serif);letter-spacing:-.01em;text-align:center}
+.meta{display:flex;flex-wrap:wrap;justify-content:center;gap:6px 8px;font-size:14px}
+.meta span{padding:3px 10px;border-radius:14px;border:1.5px solid var(--ink)}
+.meta .cu{background:var(--c);border-color:var(--c);color:#fff}
+.dr h4{margin:0 0 6px;font-size:14px;font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags button{min-height:32px;padding:0 11px;border-radius:16px;border:1.5px solid var(--ink);background:transparent;font-size:14px}
+.tags button:hover{background:var(--ink);color:var(--paper)}
+.sibs{display:flex;flex-wrap:wrap;gap:8px}
+.sibs button{display:grid;justify-items:center;gap:0;border:0;background:none;padding:0;font-size:12px;width:66px}
+.sibs svg{width:60px;height:60px}
+.sibs button[aria-current=true]{font-weight:700}
+.dr .pn{display:flex;justify-content:space-between;gap:10px}
+.dr .pn button{min-height:44px;padding:0 16px;border-radius:22px;border:2px solid var(--ink);background:transparent;font-size:14px}
+.dr p{font-size:15px}
+@media(max-width:700px){.dr .hd svg{width:150px}.dr{position:fixed;top:auto;left:0;right:0;bottom:0;width:auto;max-height:78svh;border-radius:14px 14px 0 0;transform:translateY(105%)}}
+</style>
+<section id="table" class="band">
+ <div class="in">
+  <div class="th">
+    <div><h2>Every dinner, from above.</h2></div>
+    <div class="ctl">
+      <p>All the dinners laid out month by month, one hand-drawn plate each. Drag to move around, pinch or hold &#8984;/Ctrl and scroll to zoom (or use the buttons), and click a plate for the full story.</p>
+    </div>
+  </div>
+  <div class="ctl" style="margin-bottom:14px">
+    <div class="srch"><label for="q" class="sr" style="position:absolute;left:-9999px">Find a dish or ingredient</label><input id="q" type="search" placeholder="Find a dish or ingredient, like kimchi or rigatoni" autocomplete="off"></div>
+    <div class="chips" id="chips" role="group" aria-label="Filter by cuisine"></div>
+    <div class="cnt" id="cnt"></div>
+  </div>
+  <div class="vp" id="vp">
+    <div class="stage" id="stage"></div>
+    <div class="zb"><button id="zin" aria-label="Zoom in">+</button><button id="zout" aria-label="Zoom out">&#8722;</button><button id="zfit" class="w">Whole table</button></div>
+    <div class="hint" id="hint">Hold &#8984; or Ctrl while scrolling to zoom</div>
+    <aside class="dr" id="dr" aria-label="Dinner details" aria-hidden="true"></aside>
+  </div>
+ </div>
+</section>
+
+<style>
+#almanac{background:var(--paper)}
+.ah{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px 48px;align-items:end;margin-bottom:24px}
+.ah h2{font-size:clamp(32px,3.8vw,48px)}
+.alm{display:grid;grid-template-columns:9em repeat(12,minmax(0,1fr)) 3em;align-items:center;row-gap:2px;font-size:14px}
+.alm .hdr{font-weight:700;text-align:center;font-size:13px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.alm .hdr:first-child,.alm .hdr:last-child{text-align:left}
+.alm button.nm{all:unset;cursor:pointer;padding:5px 0;font-size:15px}
+.alm button.nm:hover{text-decoration:underline;text-underline-offset:3px}
+.alm button.nm:focus-visible{outline:3px solid var(--pink)}
+.alm .cell{display:grid;place-items:center;height:32px;border-bottom:1px solid rgba(28,23,51,.12)}
+.alm .cell i{display:block;border-radius:50%;background:var(--c);width:calc(var(--s)*28px);height:calc(var(--s)*28px)}
+.alm .tot{text-align:right;font-variant-numeric:tabular-nums;font-weight:700;border-bottom:1px solid rgba(28,23,51,.12);height:32px;line-height:32px}
+.alm .nm{border-bottom:1px solid rgba(28,23,51,.12);height:32px;line-height:22px}
+.akey{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:14px;margin-top:14px}
+.akey span{display:inline-flex;gap:6px;align-items:center}
+.akey i{width:12px;height:12px;border-radius:50%;background:var(--c)}
+@media(max-width:700px){.ah{grid-template-columns:minmax(0,1fr)}.alm{grid-template-columns:6.4em repeat(12,minmax(0,1fr)) 2em;font-size:12px}.alm button.nm{font-size:13px}.alm .cell i{width:calc(var(--s)*17px);height:calc(var(--s)*17px)}.alm .hdr{font-size:11px}}
+</style>
+<section id="almanac" class="band grain">
+ <div class="in">
+  <div class="ah">
+    <h2>The ingredient almanac.</h2>
+    <p>Which ingredients came out when. Each dot grows with the number of dinners that used it that month. Click an ingredient to light up its plates on the table.</p>
+  </div>
+  <div class="alm" id="alm"></div>
+  <div class="akey" id="akey"></div>
+ </div>
+</section>
+
+<style>
+#tonight{background:var(--green);color:var(--ink)}
+.tn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.tn h2{font-size:clamp(34px,4vw,54px)}
+.tn .tx{display:grid;gap:18px}
+.sus{position:relative;width:min(100%,520px);aspect-ratio:1;margin:0 auto}
+.sus .ptr{position:absolute;left:50%;top:-6px;transform:translateX(-50%);width:0;height:0;border-left:16px solid transparent;border-right:16px solid transparent;border-top:26px solid var(--ink);z-index:2}
+.sus .rot{position:absolute;inset:0;transition:transform 3.4s cubic-bezier(.12,.7,.08,1)}
+.sus svg{width:100%;height:100%;display:block}
+.res{background:var(--paper);padding:18px 20px;border-radius:4px;box-shadow:6px 6px 0 var(--ink);min-height:118px}
+.res b{display:block;font:400 clamp(22px,2.4vw,28px)/1.15 var(--serif)}
+.res p{font-size:15px;margin-top:6px}
+@media(max-width:760px){.tn{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="tonight" class="band grain">
+ <div class="in tn">
+  <div class="tx">
+    <h2>Can't decide what to cook tonight?</h2>
+    <p>Eight of your house favourites are on the lazy Susan. Give it a spin and let the table decide. It leans a little towards stews and curries, because it's December.</p>
+    <div class="res" id="res" aria-live="polite"><b>Spin to find out.</b><p>Every dish here is one you've already nailed at least twice this year.</p></div>
+    <div class="cta"><button class="btn" id="spin">Spin the lazy Susan</button><button class="btn o" id="shuf">Load different dishes</button><button class="btn o" id="goto" hidden>Find it on the table</button></div>
+  </div>
+  <div class="sus"><div class="ptr"></div><div class="rot" id="rot"></div></div>
+ </div>
+</section>
+
+<style>
+.foot{background:var(--ink);color:var(--paper);font-size:15px}
+.foot .in{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px 48px}
+.foot p{opacity:.85;max-width:44em}
+.foot b{font:400 22px var(--serif)}
+@media(max-width:700px){.foot .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot band">
+ <div class="in">
+  <div style="display:grid;gap:10px">
+   <b>Printed in many inks on one kitchen table.</b>
+   <p>Made from your log of 139 dinners cooked from scratch, January through 10 December 2026. Cuisines were lightly tidied up along the way: one Bolognese had been filed under Indian, the coconut fish bake and satay moved to Southeast Asia, and jacket potatoes went home to Britain. Ingredients are read from dish names, so a few were inferred (Bolognese implies beef, lu rou fan implies pork). Every plate is drawn by code from what was on it.</p>
+  </div>
+  <p id="colo"></p>
+ </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<pattern id="ht" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(28)"><circle cx="1.6" cy="1.6" r="1" fill="#16306b"/></pattern>
+<pattern id="wd" width="40" height="8" patternUnits="userSpaceOnUse"><path d="M0 4q10-3 20 0t20 0" stroke="#b9803f" stroke-width="1" fill="none" opacity=".6"/></pattern>
+</defs></svg>
+
+<script>
+{
+const M=[{"m":0,"n":"Dakgalbi (chicken, gochujang, mozzarella)","c":"Korean","s":"From memory","t":["chicken","cabbage","gochujang","mozzarella","chili"],"b":"plate","f":"Dakgalbi"},{"m":0,"n":"Baked Ziti with sausage","c":"Italian","s":"NYT Cooking","t":["sausage","tomato","pasta","parmesan","mozzarella","cream"],"b":"bake","f":null},{"m":0,"n":"Homemade Shrimp Toast","c":"Chinese","s":"From memory","t":["shrimp","bread"],"b":"bread","f":"Shrimp toast"},{"m":0,"n":"Charlie Bird Farro Salad with Apple Cider, tomatoes, parmesan","c":"American","s":"NYT Cooking","t":["tomato","lettuce","apple","parmesan","vinegar"],"b":"salad","f":null},{"m":0,"n":"Mapo Ragu (sausage, kale, gochujang, rice cakes)","c":"Korean","s":"NYT Cooking","t":["sausage","kale","rice cakes","gochujang","garlic","sichuan pepper","chili"],"b":"plate","f":"Mapo, every which way"},{"m":0,"n":"Chinese Braised Ribs and Rice","c":"Chinese","s":"From memory","t":["pork","rice"],"b":"rice","f":null},{"m":0,"n":"Kale Salad with Parmesan and toasted bread crumbs","c":"American","s":"Taste","t":["kale","lettuce","bread","parmesan","breadcrumbs"],"b":"salad","f":null},{"m":0,"n":"Sticky Salmon Miso Bowl","c":"Japanese","s":"NYT Cooking","t":["salmon","rice","miso"],"b":"bowl","f":"Miso-glazed salmon"},{"m":0,"n":"Eggplant Parmesan","c":"Italian","s":"Smitten Kitchen","t":["eggplant","parmesan","mozzarella"],"b":"bake","f":null},{"m":0,"n":"Banza Mac and Cheese with Green Peas and Chicken Tenders","c":"American","s":"From memory","t":["chicken","peas","pasta","cheddar"],"b":"pasta","f":"Mac and cheese with peas"},{"m":0,"n":"Thai Red Chicken Curry with Jasmine Rice","c":"Thai","s":"From memory","t":["chicken","rice","coconut milk","basil","fish sauce","curry paste"],"b":"curry","f":"Thai red curry"},{"m":0,"n":"Thai Steak Salad","c":"Thai","s":"From memory","t":["beef","lettuce","basil","fish sauce","lime"],"b":"salad","f":"Thai steak salad"},{"m":0,"n":"Japanese Curry - chicken thigh","c":"Japanese","s":"From memory","t":["chicken","potato","carrot","rice","curry roux"],"b":"curry","f":"Japanese curry"},{"m":0,"n":"Rigatoni Pasta with Spicy Sausage and Kale","c":"Italian","s":"From memory","t":["sausage","kale","pasta","chili"],"b":"pasta","f":"Sausage & kale rigatoni"},{"m":0,"n":"Coconut Fish (tilapia) and Tomato Bake","c":"Southeast Asian","s":"NYT Cooking","t":["white fish","tomato","coconut milk"],"b":"bake","f":"Coconut fish bake"},{"m":0,"n":"Madras Ceylon Curry (new base gravy)","c":"Indian","s":"From memory","t":["rice","coconut milk","chili","garam masala"],"b":"curry","f":"Ceylon curry"},{"m":0,"n":"Vinegar Chicken Thighs with Crushed Olive Dressing","c":"American","s":"NYT Cooking","t":["chicken","olives","garlic","vinegar"],"b":"plate","f":null},{"m":0,"n":"Emily Mariko Salmon Bowl","c":"Japanese","s":"TikTok","t":["salmon","avocado","cucumber","rice","miso","kimchi","nori"],"b":"bowl","f":"The Emily Mariko bowl"},{"m":0,"n":"Chicken Shawarma Bowls with Red Cabbage Slaw and Feta Tzatziki","c":"Mediterranean","s":"Pinch of Yum","t":["chicken","cabbage","cucumber","rice","feta","yogurt","lemon"],"b":"bowl","f":"Shawarma night"},{"m":1,"n":"Salmon with Dill Sauce and Mashed Potatoes","c":"Scandinavian","s":"From memory","t":["salmon","potato","dill"],"b":"potato","f":null},{"m":1,"n":"Pad Kra Pow with Turkey over Jasmine Rice","c":"Thai","s":"NYT Cooking","t":["turkey","rice","basil","fish sauce","chili"],"b":"rice","f":null},{"m":1,"n":"Fennel and Blood Orange Salad with Hazelnuts","c":"American","s":"Smitten Kitchen","t":["lettuce","fennel","blood orange","nuts"],"b":"salad","f":null},{"m":1,"n":"Lu Rou Fan (pork belly on rice)","c":"Chinese","s":"From memory","t":["pork","rice","soy sauce"],"b":"rice","f":"Lu Rou Fan"},{"m":1,"n":"Oyakodon (thighs and onions on rice)","c":"Japanese","s":"From memory","t":["chicken","egg","onion","rice","soy sauce"],"b":"rice","f":"Oyakodon"},{"m":1,"n":"Jacket Potato with Salmon and Sour Cream","c":"British","s":"From memory","t":["salmon","potato","sour cream"],"b":"potato","f":"Jacket potatoes"},{"m":1,"n":"Salmon Hand Rolls","c":"Japanese","s":"From memory","t":["salmon","rice","sesame","nori"],"b":"board","f":null},{"m":1,"n":"Bolognese and Rigatoni","c":"Italian","s":"From memory","t":["beef","tomato","pasta","garlic","parmesan"],"b":"pasta","f":"The Bolognese"},{"m":1,"n":"Shrimp Congee and Chawanmushi","c":"Japanese","s":"From memory","t":["shrimp","egg","rice","scallion","soy sauce","dashi"],"b":"soup","f":null},{"m":1,"n":"Soondubu Jjigae","c":"Korean","s":"From memory","t":["tofu","gochujang","kimchi"],"b":"soup","f":"Soondubu"},{"m":1,"n":"Sticky Miso Salmon Bowl with Kimchi and Avocado","c":"Japanese","s":"NYT Cooking","t":["salmon","cabbage","avocado","rice","miso","kimchi"],"b":"bowl","f":"Miso-glazed salmon"},{"m":1,"n":"Ginger Garlic Shrimp with Coconut Milk","c":"Southeast Asian","s":"NYT Cooking","t":["shrimp","coconut milk","ginger","garlic"],"b":"plate","f":null},{"m":1,"n":"Ceylon Shrimp Curry","c":"Indian","s":"From memory","t":["shrimp","rice","coconut milk","garam masala"],"b":"curry","f":"Ceylon curry"},{"m":2,"n":"Homemade chicken soup and congee","c":"Chinese","s":"From memory","t":["chicken","carrot","celery","rice","scallion","soy sauce"],"b":"soup","f":null},{"m":2,"n":"Red Lentil Soup / Indian Dal","c":"Indian","s":"From memory","t":["lentils","garam masala"],"b":"soup","f":"Red lentil dal"},{"m":2,"n":"Chicken Pad See Ew","c":"Thai","s":"From memory","t":["chicken","egg","noodles","soy sauce"],"b":"noodles","f":null},{"m":2,"n":"Kebab Wraps with garlic yogurt sauce and Greek salad","c":"Mediterranean","s":"From memory","t":["lamb","cucumber","lettuce","bread","garlic","yogurt"],"b":"bread","f":"Shawarma night"},{"m":2,"n":"Chinese Beijing beef and steamed mixed vegetables","c":"Chinese","s":"From memory","t":["beef","bok choy","mixed veg","rice","soy sauce"],"b":"rice","f":null},{"m":2,"n":"Cheeseburger Salad","c":"American","s":"From memory","t":["beef","lettuce","bread","cheddar"],"b":"salad","f":"Burgers"},{"m":2,"n":"Lu Rou Fan (pork, bok choy on rice)","c":"Chinese","s":"From memory","t":["pork","bok choy","rice","soy sauce"],"b":"rice","f":"Lu Rou Fan"},{"m":2,"n":"Jacket Potato with Baked Beans","c":"British","s":"From memory","t":["potato","beans"],"b":"potato","f":"Jacket potatoes"},{"m":2,"n":"Turkish Pasta","c":"Mediterranean","s":"TikTok","t":["beef","pasta","yogurt","chili","garlic"],"b":"pasta","f":null},{"m":2,"n":"Pasanda Indian curry","c":"Indian","s":"From memory","t":["rice","garam masala","cream"],"b":"curry","f":null},{"m":2,"n":"Spicy sausage rigatoni with kale","c":"Italian","s":"From memory","t":["sausage","kale","pasta","chili"],"b":"pasta","f":"Sausage & kale rigatoni"},{"m":2,"n":"Homemade pork wontons","c":"Chinese","s":"From memory","t":["pork"],"b":"dumplings","f":"Wontons"},{"m":3,"n":"Emily Mariko Salmon Bowl","c":"Japanese","s":"TikTok","t":["salmon","avocado","cucumber","rice","miso","kimchi","nori"],"b":"bowl","f":"The Emily Mariko bowl"},{"m":3,"n":"Red lentil dal with leftover veg","c":"Indian","s":"From memory","t":["lentils","mixed veg","garam masala"],"b":"soup","f":"Red lentil dal"},{"m":3,"n":"Homemade burgers on grill","c":"American","s":"From memory","t":["beef","bread"],"b":"bread","f":"Burgers"},{"m":3,"n":"Homemade smash burgers","c":"American","s":"From memory","t":["beef","bread"],"b":"bread","f":"Burgers"},{"m":3,"n":"Coconut Fish and Tomato Bake with tilapia","c":"Southeast Asian","s":"NYT Cooking","t":["white fish","tomato","coconut milk"],"b":"bake","f":"Coconut fish bake"},{"m":3,"n":"Bolognese with beef cheeks and rigatoni","c":"Italian","s":"From memory","t":["beef","tomato","pasta","garlic","parmesan"],"b":"pasta","f":"The Bolognese"},{"m":3,"n":"Vegetarian Mapo Tofu and homemade tuna hand rolls","c":"Chinese","s":"From memory","t":["tofu","tuna","rice","garlic","sesame","sichuan pepper","nori"],"b":"board","f":"Mapo, every which way"},{"m":3,"n":"Dakgalbi","c":"Korean","s":"From memory","t":["chicken","cabbage","gochujang","mozzarella"],"b":"plate","f":"Dakgalbi"},{"m":3,"n":"Ribs, sausage, eggplant and zucchini on the grill","c":"American","s":"From memory","t":["pork","sausage","eggplant","zucchini"],"b":"board","f":null},{"m":3,"n":"Goodles Mac and Cheese with peas and chicken tenders","c":"American","s":"From memory","t":["chicken","peas","pasta","cheddar"],"b":"pasta","f":"Mac and cheese with peas"},{"m":3,"n":"Broken Egg Salad on Sourdough","c":"American","s":"NYT Cooking","t":["egg","bread"],"b":"salad","f":null},{"m":4,"n":"Pasta Puttanesca","c":"Italian","s":"NYT Cooking","t":["anchovy","tomato","olives","capers","pasta","garlic","basil"],"b":"pasta","f":null},{"m":4,"n":"Green Pasta","c":"Italian","s":"TikTok","t":["spinach","pasta","parmesan","basil"],"b":"pasta","f":null},{"m":4,"n":"Mediterranean spread: homemade babaganoush, garlic spread, olives, falafel, pita","c":"Mediterranean","s":"From memory","t":["eggplant","chickpeas","olives","bread","garlic","tahini"],"b":"board","f":null},{"m":4,"n":"Shrimp and sausage gumbo","c":"Cajun","s":"TikTok","t":["shrimp","sausage","tomato","rice","paprika"],"b":"soup","f":null},{"m":4,"n":"Beef and celery stir fry with cucumber salad","c":"Chinese","s":"From memory","t":["beef","cucumber","celery","rice"],"b":"rice","f":null},{"m":4,"n":"Kung Pao Chicken, Sichuan Green Beans and Lu Rou Fan","c":"Chinese","s":"From memory","t":["chicken","pork","green beans","rice","garlic","peanut","sichuan pepper","soy sauce","chili"],"b":"board","f":"Lu Rou Fan"},{"m":4,"n":"Sticky Salmon Miso Bowl with Kimchi","c":"Japanese","s":"NYT Cooking","t":["salmon","cabbage","rice","miso","kimchi"],"b":"bowl","f":"Miso-glazed salmon"},{"m":4,"n":"Nduja Cottage Cheese Pasta","c":"Italian","s":"From memory","t":["sausage","pasta","cottage cheese","chili"],"b":"pasta","f":"Nduja cottage cheese pasta"},{"m":4,"n":"Chicken Shawarma Wraps","c":"Mediterranean","s":"From memory","t":["chicken","bread","yogurt"],"b":"bread","f":"Shawarma night"},{"m":4,"n":"Tilapia fish burgers with tartar sauce and coleslaw","c":"American","s":"From memory","t":["white fish","cabbage","bread","tartar sauce"],"b":"bread","f":"Burgers"},{"m":4,"n":"Sheet Pan Chicken Thighs with jalapeños and Spicy Corn","c":"American","s":"NYT Cooking","t":["chicken","corn","jalapeño","chili"],"b":"bake","f":null},{"m":4,"n":"Pulled Pork Burgers with homemade bbq sauce and coleslaw","c":"American","s":"From memory","t":["pork","cabbage","bread","bbq sauce"],"b":"bread","f":"Burgers"},{"m":4,"n":"Nduja cottage cheese pasta","c":"Italian","s":"From memory","t":["sausage","pasta","cottage cheese","chili"],"b":"pasta","f":"Nduja cottage cheese pasta"},{"m":5,"n":"Kung Pao Chicken","c":"Chinese","s":"From memory","t":["chicken","rice","garlic","peanut","sichuan pepper","chili"],"b":"rice","f":"Kung pao chicken"},{"m":5,"n":"Zucchini and Cherry Tomato Pasta","c":"Italian","s":"From memory","t":["zucchini","tomato","pasta"],"b":"pasta","f":null},{"m":5,"n":"Japanese curry with rice","c":"Japanese","s":"From memory","t":["potato","carrot","rice","curry roux"],"b":"curry","f":"Japanese curry"},{"m":5,"n":"Bolognese and bechamel sauce with rigatoni","c":"Italian","s":"From memory","t":["beef","tomato","pasta","garlic","parmesan","béchamel","cream"],"b":"pasta","f":"The Bolognese"},{"m":5,"n":"Carne Asada Tacos with Avocado Tomatillo Salsa","c":"Mexican","s":"From memory","t":["beef","avocado","bread","tortilla","lime"],"b":"bread","f":null},{"m":5,"n":"Spicy Wontons","c":"Chinese","s":"From memory","t":["pork","chili"],"b":"dumplings","f":"Wontons"},{"m":5,"n":"Miso brown sugar glazed salmon with bok choy","c":"Japanese","s":"From memory","t":["salmon","bok choy","miso"],"b":"plate","f":"Miso-glazed salmon"},{"m":5,"n":"Thai red curry with chicken","c":"Thai","s":"From memory","t":["chicken","rice","coconut milk","basil","fish sauce","curry paste"],"b":"curry","f":"Thai red curry"},{"m":6,"n":"Vegetable Korma","c":"Indian","s":"NYT Cooking","t":["mixed veg","rice","coconut milk","garam masala","cream"],"b":"curry","f":null},{"m":6,"n":"Mediterranean Sardine Olive Oil Dip with Bread","c":"Mediterranean","s":"From memory","t":["sardines","olives","bread"],"b":"plate","f":null},{"m":6,"n":"New York Strip Steak with charred broccolini and anchovy mashed potatoes","c":"American","s":"From memory","t":["beef","anchovy","broccolini","potato"],"b":"potato","f":null},{"m":6,"n":"Japanese curry with chicken","c":"Japanese","s":"From memory","t":["chicken","potato","carrot","rice","curry roux"],"b":"curry","f":"Japanese curry"},{"m":6,"n":"Cauliflower cheese with meatballs and peas","c":"British","s":"From memory","t":["beef","peas","cauliflower","cheddar"],"b":"bake","f":null},{"m":6,"n":"Goat cheese and strawberry salad with balsamic","c":"American","s":"From memory","t":["lettuce","strawberry","goat cheese","vinegar"],"b":"salad","f":"Summer fruit & cheese salads"},{"m":6,"n":"Spaghetti Alla Nerano (zucchini pasta)","c":"Italian","s":"TikTok","t":["zucchini","pasta","garlic","parmesan","basil","cream"],"b":"pasta","f":null},{"m":6,"n":"Meatballs and Kale in tomato sauce with Rigatoni","c":"Italian","s":"From memory","t":["beef","kale","tomato","pasta"],"b":"pasta","f":null},{"m":7,"n":"Thai red curry with chicken","c":"Thai","s":"From memory","t":["chicken","rice","coconut milk","basil","fish sauce","curry paste"],"b":"curry","f":"Thai red curry"},{"m":7,"n":"Salad with goat cheese and peaches and caramelized pecans","c":"American","s":"From memory","t":["lettuce","peach","goat cheese","nuts"],"b":"salad","f":"Summer fruit & cheese salads"},{"m":7,"n":"Thai Steak Salad with potato puffs","c":"Thai","s":"From memory","t":["beef","potato","lettuce","basil","fish sauce","lime"],"b":"salad","f":"Thai steak salad"},{"m":7,"n":"Bo Ssam with lettuce wraps, gochujang and fish cakes","c":"Korean","s":"From memory","t":["pork","fish cakes","lettuce","rice","gochujang","chili"],"b":"board","f":null},{"m":7,"n":"Corn avocado Jalapeno salad with feta dressing","c":"American","s":"NYT Cooking","t":["avocado","corn","jalapeño","lettuce","feta","chili"],"b":"salad","f":null},{"m":7,"n":"Salad with feta, peaches, and fig vinegar dressing","c":"American","s":"From memory","t":["lettuce","peach","feta","vinegar"],"b":"salad","f":"Summer fruit & cheese salads"},{"m":7,"n":"Ceylon chicken curry","c":"Indian","s":"From memory","t":["chicken","rice","coconut milk","garam masala"],"b":"curry","f":"Ceylon curry"},{"m":7,"n":"Emily Mariko Salmon Bowl","c":"Japanese","s":"TikTok","t":["salmon","avocado","cucumber","rice","miso","kimchi","nori"],"b":"bowl","f":"The Emily Mariko bowl"},{"m":7,"n":"Salad with goat cheese, caramelized pecans with apricot vinaigrette","c":"American","s":"From memory","t":["lettuce","apricot","goat cheese","nuts"],"b":"salad","f":"Summer fruit & cheese salads"},{"m":7,"n":"BBQ with hot dogs, grilled zucchini, Chinese lamb skewers, Japanese chicken yakitori skewers, peach salad and watermelon","c":"Backyard grill","s":"From memory","t":["chicken","sausage","lamb","zucchini","lettuce","peach","watermelon","bbq sauce"],"b":"board","f":null},{"m":7,"n":"Chicken Satay in peanut sauce with Japanese cabbage salad","c":"Southeast Asian","s":"From memory","t":["chicken","cabbage","rice","coconut milk","peanut"],"b":"rice","f":"Chicken satay"},{"m":7,"n":"Oyakodon with Japanese cabbage salad and sesame dressing","c":"Japanese","s":"From memory","t":["chicken","egg","cabbage","onion","rice","sesame","soy sauce"],"b":"rice","f":"Oyakodon"},{"m":7,"n":"Shrimp Toast with Japanese cabbage salad and sesame dressing","c":"Chinese","s":"From memory","t":["shrimp","cabbage","bread","sesame"],"b":"bread","f":"Shrimp toast"},{"m":7,"n":"Achari Chicken Curry","c":"Indian","s":"From memory","t":["chicken","rice","chili","garam masala"],"b":"curry","f":null},{"m":7,"n":"Beef Cheek Bolognese with Bechamel on Rigatoni","c":"Italian","s":"From memory","t":["beef","tomato","pasta","garlic","parmesan","béchamel","cream"],"b":"pasta","f":"The Bolognese"},{"m":7,"n":"Hainanese Chicken Rice (Ginger scallion poached chicken)","c":"Southeast Asian","s":"From memory","t":["chicken","rice","ginger","scallion","soy sauce"],"b":"rice","f":null},{"m":7,"n":"Korean Pork Bulgogi with Lettuce Wraps and purple rice","c":"Korean","s":"From memory","t":["pork","lettuce","rice","gochujang","sesame","soy sauce"],"b":"board","f":null},{"m":8,"n":"Nihari Indian Curry","c":"Indian","s":"From memory","t":["beef","potato","rice","garam masala"],"b":"soup","f":"Nihari"},{"m":8,"n":"Air fryer salmon burgers","c":"American","s":"From memory","t":["salmon","bread"],"b":"bread","f":"Burgers"},{"m":8,"n":"Chicken satay with homemade peanut sauce and cucumber salad","c":"Southeast Asian","s":"From memory","t":["chicken","cucumber","rice","coconut milk","peanut"],"b":"rice","f":"Chicken satay"},{"m":8,"n":"Sichuan Dan Dan Noodles with pork","c":"Chinese","s":"From memory","t":["pork","noodles","garlic","peanut","sichuan pepper"],"b":"noodles","f":null},{"m":8,"n":"Smoked salmon capers and dill sauce on potatoes","c":"Scandinavian","s":"From memory","t":["salmon","potato","capers","dill"],"b":"potato","f":null},{"m":8,"n":"Three Cheese Ravioli in Tomato Sauce with Parmesan","c":"Italian","s":"From memory","t":["tomato","pasta","parmesan","cheddar"],"b":"pasta","f":null},{"m":8,"n":"Mapo Ragu","c":"Korean","s":"NYT Cooking","t":["gochujang","garlic","sichuan pepper","sausage","kale","rice cakes"],"b":"plate","f":"Mapo, every which way"},{"m":8,"n":"Taiwanese Lu Rou Fan, ginger scallion steamed fish, mapo tofu","c":"Chinese","s":"From memory","t":["pork","white fish","tofu","rice","ginger","scallion","garlic","sichuan pepper","soy sauce"],"b":"board","f":"Lu Rou Fan"},{"m":8,"n":"Homemade Pani Puri and Tandoori Chicken","c":"Indian","s":"From memory","t":["chicken","potato","chickpeas","bread","yogurt","garam masala"],"b":"board","f":null},{"m":8,"n":"Ginger scallion steamed chicken legs with dipping sauce","c":"Chinese","s":"From memory","t":["chicken","ginger","scallion"],"b":"plate","f":null},{"m":8,"n":"Tahini harissa cauliflower with kebabs","c":"Mediterranean","s":"From memory","t":["lamb","cauliflower","yogurt","tahini","harissa","chili"],"b":"plate","f":null},{"m":8,"n":"Spinach Tortellini with tomato sauce and Parmesan","c":"Italian","s":"From memory","t":["tomato","spinach","pasta","parmesan"],"b":"pasta","f":null},{"m":9,"n":"Bolognese with Bechamel sauce over rigatoni","c":"Italian","s":"From memory","t":["beef","tomato","pasta","garlic","parmesan","béchamel","cream"],"b":"pasta","f":"The Bolognese"},{"m":9,"n":"Sichuan eggplant with pork and stir fried mala potatoes","c":"Chinese","s":"From memory","t":["pork","eggplant","potato","garlic","sichuan pepper","chili"],"b":"potato","f":null},{"m":9,"n":"Soy sauce brown sugar glazed salmon with edamame over rice","c":"Japanese","s":"From memory","t":["salmon","rice","soy sauce"],"b":"rice","f":null},{"m":9,"n":"Creamy Chicken Mushroom Marsala","c":"American","s":"TikTok","t":["chicken","mushroom","cream"],"b":"plate","f":null},{"m":9,"n":"Chicken Tikka Masala","c":"Indian","s":"From memory","t":["chicken","tomato","rice","garam masala","cream"],"b":"curry","f":null},{"m":9,"n":"Classic English Roast Dinner","c":"British","s":"From memory","t":["beef","potato","carrot","gravy"],"b":"board","f":null},{"m":9,"n":"Pepper Steak with Onions in brown sauce with rice","c":"Chinese","s":"YouTube","t":["beef","onion","rice","soy sauce"],"b":"rice","f":null},{"m":9,"n":"Jambalaya","c":"Cajun","s":"From memory","t":["shrimp","sausage","tomato","rice","paprika"],"b":"rice","f":null},{"m":10,"n":"Texas Chili with cornbread crisps","c":"American","s":"From memory","t":["beef","tomato","corn","beans","bread","chili","paprika"],"b":"soup","f":null},{"m":10,"n":"Soondubu with kimchi and Korean potato salad","c":"Korean","s":"From memory","t":["tofu","cabbage","potato","gochujang","kimchi"],"b":"soup","f":"Soondubu"},{"m":10,"n":"Mapo tofu on rice","c":"Chinese","s":"From memory","t":["tofu","rice","garlic","sichuan pepper"],"b":"rice","f":"Mapo, every which way"},{"m":10,"n":"Nihari stew with rice","c":"Indian","s":"From memory","t":["beef","potato","rice","garam masala"],"b":"soup","f":"Nihari"},{"m":10,"n":"Sukiyaki with fish balls and rice","c":"Japanese","s":"From memory","t":["beef","fish cakes","rice","noodles","soy sauce"],"b":"soup","f":"Sukiyaki"},{"m":10,"n":"Beef Stroganoff on Egg Noodles","c":"American","s":"Recipe Tin Eats","t":["beef","mushroom","noodles","sour cream","cream"],"b":"noodles","f":null},{"m":10,"n":"Beef Sukiyaki","c":"Japanese","s":"From memory","t":["beef","rice","noodles","soy sauce"],"b":"soup","f":"Sukiyaki"},{"m":10,"n":"Paprika Pork on Egg Noodles","c":"Hungarian","s":"From memory","t":["pork","noodles","paprika"],"b":"noodles","f":null},{"m":10,"n":"Chicken Shawarma Wraps with homemade hummus and garlic dip","c":"Mediterranean","s":"From memory","t":["chicken","chickpeas","bread","garlic","yogurt","tahini","lemon"],"b":"bread","f":"Shawarma night"},{"m":10,"n":"Cowboy Mexican Casserole","c":"Mexican","s":"TikTok","t":["tomato","beans","tortilla","cheddar","paprika"],"b":"bake","f":null},{"m":10,"n":"Chicken Madras Curry","c":"Indian","s":"From memory","t":["chicken","rice","coconut milk","chili","garam masala"],"b":"curry","f":"Madras"},{"m":10,"n":"Taiwanese Lu Rou Fan with Bok Choy","c":"Chinese","s":"From memory","t":["pork","bok choy","rice","soy sauce"],"b":"rice","f":"Lu Rou Fan"},{"m":10,"n":"Thanksgiving at home: roast turkey, gravy, green beans, stuffing, parsnips with store bought cranberry sauce","c":"American","s":"From memory","t":["turkey","potato","green beans","parsnip","bread","cranberry","gravy"],"b":"board","f":null},{"m":10,"n":"Sausage Ragu on Rigatoni","c":"Italian","s":"TikTok","t":["sausage","tomato","pasta"],"b":"pasta","f":"Sausage & kale rigatoni"},{"m":10,"n":"Roasted Cauliflower Potato Soup","c":"American","s":"From memory","t":["cauliflower","potato"],"b":"soup","f":null},{"m":11,"n":"Chinese fish fragrant eggplant and black bean pork spareribs","c":"Chinese","s":"From memory","t":["pork","eggplant","sichuan pepper","soy sauce","black beans (fermented)"],"b":"plate","f":null},{"m":11,"n":"Baked salmon with minted pea purée and a lemon anchovy caper dressing","c":"American","s":"From memory","t":["salmon","anchovy","lemon","peas"],"b":"plate","f":null},{"m":11,"n":"Ceylon chicken curry","c":"Indian","s":"From memory","t":["chicken","rice","coconut milk","garam masala"],"b":"curry","f":"Ceylon curry"}];
+M.forEach((m,i)=>m.i=i);
+const N=M.length;
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=MON.map(s=>s.slice(0,3));
+const CC={Chinese:'#f15060',Japanese:'#ff48b0',Korean:'#ff6c2f',Thai:'#00a95c','Southeast Asian':'#00838a',Indian:'#ffb511',Italian:'#0078bf',American:'#3d3a6b',British:'#914e72',Mediterranean:'#3fb0a8',Mexican:'#d99a00',Cajun:'#925f52',Scandinavian:'#7d8a96',Hungarian:'#c4302b','Backyard grill':'#a08b5a'};
+const ASIA=new Set(['Chinese','Japanese','Korean','Thai','Southeast Asian']);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const cnt=a=>{const c=new Map;a.forEach(k=>c.set(k,(c.get(k)||0)+1));return[...c].sort((x,y)=>y[1]-x[1])};
+const byC=cnt(M.map(m=>m.c)),byS=cnt(M.map(m=>m.s)),byI=cnt(M.flatMap(m=>m.t)),IC=Object.fromEntries(byI);
+const byM=MON.map((_,k)=>M.filter(m=>m.m===k).length);
+const CAT=new Set(['Burgers','Summer fruit & cheese salads']);
+const fams=cnt(M.filter(m=>m.f).map(m=>m.f));
+const famOf=f=>M.filter(m=>m.f===f);
+const has=(t)=>M.filter(m=>m.t.includes(t)).length;
+const WEEKS=(new Date(2026,11,10)-new Date(2026,0,1))/864e5/7;
+
+/* ---------- grain ---------- */
+(()=>{const c=document.createElement('canvas');c.width=c.height=180;const x=c.getContext('2d');const d=x.createImageData(180,180);for(let i=0;i<d.data.length;i+=4){const r=Math.random();if(r<.09){d.data[i]=d.data[i+1]=d.data[i+2]=30;d.data[i+3]=20+Math.random()*34}else if(r<.13){d.data[i]=d.data[i+1]=d.data[i+2]=255;d.data[i+3]=40+Math.random()*50}}x.putImageData(d,0,0);document.documentElement.style.setProperty('--grain',`url(${c.toDataURL()})`)})();
+
+/* ---------- plate drawing ---------- */
+const f1=v=>Math.round(v*10)/10;
+const RNG=seed=>{let s=seed%2147483646+1;return()=>(s=s*16807%2147483647)/2147483647};
+const HS=str=>{let h=2166136261;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0};
+function sm(p){const n=p.length;let d=`M${f1(p[0][0])} ${f1(p[0][1])}`;for(let i=0;i<n;i++){const a=p[(i-1+n)%n],b=p[i],c=p[(i+1)%n],e=p[(i+2)%n];d+=`C${f1(b[0]+(c[0]-a[0])/6)} ${f1(b[1]+(c[1]-a[1])/6)} ${f1(c[0]-(e[0]-b[0])/6)} ${f1(c[1]-(e[1]-b[1])/6)} ${f1(c[0])} ${f1(c[1])}`}return d+'Z'}
+function blob(x,y,r,q,n=8,j=.16,ry){ry=ry??r;const p=[],o=q()*6.283;for(let i=0;i<n;i++){const a=o+i/n*6.2832,k=1+(q()-.5)*2*j;p.push([x+Math.cos(a)*r*k,y+Math.sin(a)*ry*k])}return sm(p)}
+const G=(x,y,a,s,inner)=>`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a)})${s!==1?` scale(${f1(s*100)/100})`:''}">${inner}</g>`;
+const IT={
+ salmon:[10,q=>`<path d="${blob(0,0,11,q,7,.07,7)}" fill="#ff7b8c"/><path d="M-6-5q3 5 0 10M-1-6q3 6 0 12M4-5q3 5 0 10" stroke="#ffe7e2" stroke-width="1.4" fill="none"/>`],
+ chicken:[5.5,q=>`<path d="${blob(0,0,5.6,q,6,.25)}" fill="#efc27a"/><path d="${blob(1,-1,2.6,q,5,.3)}" fill="#d48a3a" opacity=".75"/>`],
+ thigh:[10,q=>`<path d="${blob(0,0,11,q,8,.14,8)}" fill="#e7a24e"/><path d="${blob(-2,-1,6,q,6,.25,4)}" fill="#c47a2e"/><path d="M-5 3q4 2 9-1" stroke="#f6cf8a" stroke-width="1.2" fill="none"/>`],
+ tender:[7,q=>`<rect x="-8" y="-3.2" width="16" height="6.4" rx="3.2" fill="#e3a548"/><circle cx="-3" cy="-.6" r=".7" fill="#b8762c"/><circle cx="2.5" cy=".8" r=".7" fill="#b8762c"/>`],
+ beef:[6,q=>`<path d="${blob(0,0,7,q,6,.18,3.8)}" fill="#7d3b2c"/><path d="M-5-.5q5-2 10 0" stroke="#c4735c" stroke-width=".9" fill="none"/>`],
+ ball:[4.6,q=>`<circle r="4.6" fill="#7a3a28"/><circle cx="-1.4" cy="-1.4" r="1.3" fill="#a5604a"/>`],
+ mince:[1.8,q=>`<path d="${blob(0,0,1.9,q,5,.35)}" fill="#8a4630"/>`],
+ pork:[5.5,q=>`<rect x="-5" y="-5" width="10" height="10" rx="2.6" fill="#a9553a"/><rect x="-5" y="-1.4" width="10" height="2.4" fill="#f6dcc4"/><rect x="-5" y="2.6" width="10" height="1.2" fill="#f6dcc4" opacity=".7"/>`],
+ shrimp:[5.5,q=>`<path d="M-4.5 3A5.2 5.2 0 1 1 3 4.6" stroke="#ff7a45" stroke-width="3.8" fill="none" stroke-linecap="round"/><path d="M-1.5-4.8v2.4M2.6-3.6l-1.4 2M-4.6-1.6l2.2.8" stroke="#ffe1cc" stroke-width=".8"/>`],
+ sausage:[4.8,q=>`<circle r="4.8" fill="#a83c2c"/><circle r="3.5" fill="#d2664f"/><circle cx="-1.1" cy=".9" r=".7" fill="#fbe1cf"/><circle cx="1.3" cy="-1.1" r=".6" fill="#fbe1cf"/>`],
+ tofu:[4.6,q=>`<rect x="-4.4" y="-4.4" width="8.8" height="8.8" rx="1.4" fill="#fff8e6" stroke="#dccaa6" stroke-width=".7"/>`],
+ silken:[6,q=>`<path d="${blob(0,0,6,q,7,.3)}" fill="#fffaf0" stroke="#f0e2c6" stroke-width=".6"/>`],
+ egg:[8,q=>`<path d="${blob(0,0,8,q,8,.16)}" fill="#fffdf6" stroke="#e8dcc2" stroke-width=".6"/><circle cx="1" cy="-.6" r="3.4" fill="#ffb511"/><circle cx="0" cy="-1.6" r="1" fill="#ffe08a"/>`],
+ eggbit:[3,q=>`<path d="${blob(0,0,3.2,q,6,.3)}" fill="#fffdf6" stroke="#eadcbc" stroke-width=".5"/><circle r="1.3" fill="#ffc53d"/>`],
+ fish:[10,q=>`<path d="${blob(0,0,11,q,7,.1,6.5)}" fill="#fbf1df" stroke="#e1cfae" stroke-width=".6"/><path d="M-6-3q2 3 0 6M-1-4q2 4 0 8M4-3q2 3 0 6" stroke="#dcc29a" fill="none" stroke-width=".8"/>`],
+ fishcake:[4.8,q=>`<circle r="4.8" fill="#fff3e8" stroke="#e6d2bb" stroke-width=".6"/><path d="M2.4 0A2.4 2.4 0 1 1 0-2.4A1.3 1.3 0 1 1-1.1-.8" stroke="#ff48b0" stroke-width="1" fill="none"/>`],
+ lamb:[10,q=>`<path d="M-12 0h24" stroke="#c9a46e" stroke-width="1.1"/>${[-6.5,0,6.5].map(x=>`<path d="${blob(x,0,3.4,q,6,.22)}" fill="#8a4532"/>`).join('')}`],
+ skewer:[11,(q,c='#e7a24e')=>`<path d="M-13 0h26" stroke="#c9a46e" stroke-width="1.1"/>${[-7,0,7].map(x=>`<path d="${blob(x,0,3.6,q,6,.2)}" fill="${c}"/>`).join('')}`],
+ sardine:[8,q=>`<path d="M-9 0q6-4.5 14-1l4-3v8l-4-3q-8 3.5-14-1z" fill="#8fa6bd"/><path d="M-6-.5q6-2 11 0" stroke="#e8eef4" stroke-width=".8" fill="none"/>`],
+ anchovy:[5,q=>`<path d="M-6 0q6-2.2 12 0q-6 2.2-12 0z" fill="#7a5a4a"/>`],
+ tuna:[4.5,q=>`<rect x="-4.2" y="-4.2" width="8.4" height="8.4" rx="1.5" fill="#d93b55"/><path d="M-3-1.5l6 3" stroke="#f17a8b" stroke-width=".7"/>`],
+ leaf:[7,(q,c='#8fce5c',v='#d9f1b5')=>`<path d="${blob(0,0,7.5,q,10,.28)}" fill="${c}"/><path d="M-4.5 1q4.5-3 9 0" stroke="${v}" stroke-width=".8" fill="none"/>`],
+ kale:[6,q=>`<path d="${blob(0,0,6.4,q,11,.36)}" fill="#1f6f47"/><path d="M-4 .5h8" stroke="#62b27f" stroke-width=".7"/>`],
+ herb:[3.5,(q,c='#2e8b3a')=>`<path d="M-4 0q4-4.2 8 0q-4 4.2-8 0z" fill="${c}"/>`],
+ bokchoy:[8,q=>`<path d="M-9 0q4-3 9-2.4q-5 2.4-9 2.4z" fill="#eef6d8"/><path d="${blob(4,0,5.5,q,8,.2,4.4)}" fill="#2f8f4e"/>`],
+ slaw:[4,q=>`<path d="M-4 0q4-2.4 8 0M-3 2q3-2 6 0" stroke="#b07ac9" stroke-width="1.2" fill="none"/><path d="M-3.4-2q3-1.6 6 0" stroke="#c8e09a" stroke-width="1.1" fill="none"/>`],
+ tomato:[4.4,q=>`<circle r="4.4" fill="#f15060"/><path d="M-1.6-2.2a2.4 2.4 0 0 1 2.6-.6" stroke="#ffc2c8" stroke-width=".9" fill="none"/>`],
+ avocado:[7,q=>`${[-3,0,3].map(d=>`<path d="M-7 ${d}q7-5 14 0q-7 3-14 0z" fill="#b9d97c" stroke="#3f7d2f" stroke-width="1"/>`).join('')}`],
+ cucumber:[4,q=>`<circle r="4" fill="#e3f2c4" stroke="#2f8f4e" stroke-width="1.1"/><circle cx=".9" r=".5" fill="#a8c98a"/><circle cx="-.9" r=".5" fill="#a8c98a"/>`],
+ pea:[1.7,q=>`<circle r="1.7" fill="#62b84f"/>`],
+ broccolini:[8,q=>`<path d="M-8 0h9" stroke="#4f9a4a" stroke-width="1.6"/><path d="${blob(4,0,4,q,8,.3)}" fill="#256f3e"/>`],
+ cauli:[5,q=>`${[[-1.8,-1],[1.8,-1],[0,1.8],[0,-.2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.4" fill="#f6eed6" stroke="#dccb9e" stroke-width=".4"/>`).join('')}`],
+ carrot:[3.6,q=>`<circle r="3.6" fill="#ff8a3d"/><circle r="1.6" fill="none" stroke="#ffc08f" stroke-width=".6"/>`],
+ potato:[5,q=>`<path d="${blob(0,0,5,q,7,.22)}" fill="#f0c463"/><circle cx="1.5" cy="-1" r=".6" fill="#b98535"/>`],
+ roastpot:[6,q=>`<path d="${blob(0,0,6,q,7,.2)}" fill="#e6a84a"/><path d="${blob(-1,-1,3,q,6,.3)}" fill="#c47e2a" opacity=".7"/>`],
+ mushroom:[4.6,q=>`<path d="M-4.6 1a4.6 4.6 0 0 1 9.2 0z" fill="#9a735c"/><rect x="-1.3" y="1" width="2.6" height="3" rx="1" fill="#ead7c0"/>`],
+ greenbean:[6,q=>`<path d="M-6 0q6-2.4 12 0" stroke="#3c9a48" stroke-width="2.2" fill="none" stroke-linecap="round"/>`],
+ corn:[3,q=>`${[[-1.4,-1.4],[1.4,-1.4],[-1.4,1.4],[1.4,1.4]].map(([x,y])=>`<rect x="${x-1.2}" y="${y-1.2}" width="2.4" height="2.4" rx=".6" fill="#ffd23f"/>`).join('')}`],
+ eggplant:[5.5,q=>`<path d="M-5.5 0a5.5 5.5 0 0 0 11 0z" fill="#5e2f5e"/><path d="M-4.4 0a4.4 4.4 0 0 0 8.8 0z" fill="#f1e2bd"/>`],
+ zucchini:[4.4,q=>`<circle r="4.4" fill="#3f8a3c"/><circle r="3.4" fill="#e6f0c2"/><circle r="1" fill="#cfe0a0"/>`],
+ wedge:[5,(q,c='#ffa65c',b='#ff6c2f')=>`<path d="M-6 0a6 6 0 0 0 12 0z" fill="${c}"/><path d="M-6 0a6 6 0 0 0 12 0" stroke="${b}" stroke-width="1.1" fill="none"/>`],
+ strawberry:[4.4,q=>`<path d="M0 4.6C-6 0-4-5 0-2.6C4-5 6 0 0 4.6z" fill="#e8343f"/><circle cx="-1.4" r=".4" fill="#ffe6a8"/><circle cx="1.2" cy=".8" r=".4" fill="#ffe6a8"/>`],
+ watermelon:[8,q=>`<path d="M-8 3h16L0-7z" fill="#ff5c7a"/><path d="M-8 3h16" stroke="#2e8b57" stroke-width="2.4"/><circle cx="-1" cy="-1" r=".6" fill="#2a2540"/><circle cx="1.6" r=".6" fill="#2a2540"/>`],
+ orange:[6,q=>`<circle r="6" fill="#b52a38"/><circle r="5" fill="#e0524f"/>${[0,60,120].map(a=>`<path d="M0-5v10" transform="rotate(${a})" stroke="#f6a08f" stroke-width=".6"/>`).join('')}`],
+ apple:[5,q=>`<path d="M-6 0a6 6 0 0 0 12 0z" fill="#fff1c9"/><path d="M-6 0a6 6 0 0 0 12 0" stroke="#d83a3a" stroke-width=".9" fill="none"/>`],
+ fennel:[5,q=>`<path d="M-5 0q5-5 10 0" stroke="#dbeec0" stroke-width="2.4" fill="none"/>`],
+ olive:[2.8,q=>`<circle r="2.8" fill="#3b3a2e"/><circle r=".9" fill="#7b6b3e"/>`],
+ caper:[1.3,q=>`<circle r="1.3" fill="#6f8a3a"/>`],
+ chickpea:[2.2,q=>`<circle r="2.2" fill="#e8c48a"/><path d="M-1 .5a1.2 1.2 0 0 0 2 0" stroke="#c99f5c" stroke-width=".4" fill="none"/>`],
+ falafel:[4.4,q=>`<circle r="4.4" fill="#8a5a2a"/><circle cx="-1.2" cy="-1.2" r="1.6" fill="#a87436"/>`],
+ bean:[2.4,(q,c='#a3442b')=>`<ellipse rx="2.6" ry="1.6" fill="${c}"/>`],
+ kimchi:[5,q=>`<path d="M-5 1q2.5-4 5 0t5 0" stroke="#e8432e" stroke-width="2.6" fill="none" stroke-linecap="round"/>`],
+ nori:[4,q=>`<rect x="-4" y="-2.6" width="8" height="5.2" fill="#1f3a32"/>`],
+ onion:[4,q=>`<path d="M-4 1a4 4 0 0 1 8 0" stroke="#efdcec" stroke-width="1.2" fill="none"/>`],
+ ricecake:[4,q=>`<rect x="-4.5" y="-2" width="9" height="4" rx="2" fill="#fffaf0" stroke="#e6dcc6" stroke-width=".5"/>`],
+ celery:[4,q=>`<path d="M-4 0a4 4 0 0 0 8 0" stroke="#b5d88a" stroke-width="2" fill="none"/>`],
+ jalapeno:[3,q=>`<circle r="3" fill="#2f8a3c"/><circle r="2" fill="#d8eab0"/>`],
+ nut:[3,q=>`<path d="${blob(0,0,3,q,6,.2,2.2)}" fill="#a0632f"/>`],
+ rig:[4.8,(q,c='#ffc64a',d='#e59a2a')=>`<rect x="-4.6" y="-2.2" width="9.2" height="4.4" rx="1.3" fill="${c}"/><ellipse cx="4.2" rx="1" ry="1.7" fill="${d}"/><path d="M-3 -1.2h5M-3 1.2h5" stroke="${d}" stroke-width=".4" opacity=".7"/>`],
+ elbow:[3,q=>`<path d="M-2.6 1.6a3 3 0 0 1 4.6-3.8" stroke="#ffb02e" stroke-width="2.3" fill="none" stroke-linecap="round"/>`],
+ ravioli:[7,q=>`<rect x="-6.5" y="-6.5" width="13" height="13" rx="1" fill="#f6d58a" stroke="#e6b65c" stroke-width="1.6" stroke-dasharray="1.4 1"/><circle r="3.6" fill="#fbe5ad"/>`],
+ tortellini:[4.6,q=>`<path d="M-4.6 0a4.6 4.6 0 1 1 9.2 0a2.6 2.6 0 0 0-9.2 0z" fill="#b9d27a" stroke="#93ad55" stroke-width=".6"/>`],
+ wonton:[8.5,q=>`<path d="${blob(0,0,8.6,q,11,.3)}" fill="#fbf1d9" stroke="#eedcb4" stroke-width=".6"/><circle r="3.6" fill="#f2c3a4"/>`],
+ puri:[5,q=>`<circle r="5" fill="#e7b46a"/><circle cx="-1" cy="-1" r="2.2" fill="#8a5a2a"/><circle cx="-1" cy="-1" r="1.2" fill="#d9a14a"/>`],
+ tandoori:[7,q=>`<path d="${blob(0,0,7.5,q,7,.2,5)}" fill="#d9472c"/><path d="${blob(-1,-1,3.5,q,6,.3,2.2)}" fill="#9e2e1c" opacity=".7"/>`],
+ scallion:[1.6,q=>`<circle r="1.3" fill="none" stroke="#4caf50" stroke-width=".8"/>`],
+ sesame:[.9,(q,c='#fff2d4')=>`<ellipse rx="1" ry=".55" fill="${c}"/>`],
+ chili:[2,q=>`<path d="M-2 0h4" stroke="#e02c2c" stroke-width="1.3" stroke-linecap="round"/>`],
+ parm:[2,q=>`<path d="M-2.4 0h4.8" stroke="#ffe27a" stroke-width="1" stroke-linecap="round"/>`],
+ crumble:[2.2,q=>`<path d="${blob(0,0,2.2,q,6,.3)}" fill="#fffdf6" stroke="#e6dcc8" stroke-width=".4"/>`],
+ melt:[7,q=>`<path d="${blob(0,0,7,q,9,.35)}" fill="#ffd56b"/><circle cx="${f1(q()*4-2)}" cy="${f1(q()*4-2)}" r="1.6" fill="#d38b34" opacity=".8"/>`],
+ dill:[3,q=>`<path d="M-3 0h6M-1 0l-1.4-1.4M1 0l1.4 1.4M0 0l-1 1.6" stroke="#4f9a4a" stroke-width=".55" fill="none"/>`],
+ peanut:[1.6,q=>`<ellipse rx="1.7" ry="1.1" fill="#c98a4a"/>`],
+ fleck:[1,(q,c='#7a2a1e')=>`<circle r="1" fill="${c}"/>`],
+ ginger:[3,q=>`<path d="M-3 0h6" stroke="#f3d27a" stroke-width="1" stroke-linecap="round"/>`],
+ crouton:[3,q=>`<rect x="-2.6" y="-2.6" width="5.2" height="5.2" rx=".8" fill="#e2a95a"/>`],
+ lime:[5,q=>`<path d="M-6 0a6 6 0 0 0 12 0z" fill="#b8dd6a"/><path d="M-6 0a6 6 0 0 0 12 0" stroke="#3f8a3c" stroke-width="1.1" fill="none"/>`],
+ lemon:[5,q=>`<path d="M-6 0a6 6 0 0 0 12 0z" fill="#fff1a0"/><path d="M-6 0a6 6 0 0 0 12 0" stroke="#ffd23f" stroke-width="1.1" fill="none"/>`],
+ rib:[10,q=>`<rect x="-11" y="-6" width="22" height="12" rx="4" fill="#8e3e25"/>${[-6,-2,2,6].map(x=>`<path d="M${x} -6v12" stroke="#5e2818" stroke-width="1"/>`).join('')}<path d="M-9-3h18" stroke="#c4683f" stroke-width="1" opacity=".7"/>`],
+ hotdog:[11,q=>`<rect x="-12" y="-4.5" width="24" height="9" rx="4.5" fill="#e8b264"/><rect x="-13" y="-2.2" width="26" height="4.4" rx="2.2" fill="#b4402c"/><path d="M-9 0q3-2 6 0t6 0t6 0" stroke="#ffd23f" stroke-width=".9" fill="none"/>`],
+ cone:[10,q=>`<path d="M0 12L-8-6h16z" fill="#20372f"/><path d="M-8-6h16l-2 5h-12z" fill="#fffdf6"/><path d="M-4-6h8l-1 3h-6z" fill="#ff7b8c"/><path d="M-6 -2h12" stroke="#3a5a4c" stroke-width=".6"/>`],
+ pita:[8,q=>`<path d="M0 0L-8 7A10.6 10.6 0 0 1-8-7z" fill="#f2d39a" stroke="#d9ac62" stroke-width="1"/>`],
+ roastbeef:[8,q=>`<path d="${blob(0,0,9,q,8,.08,5)}" fill="#7d3b2c"/><path d="${blob(0,0,6.6,q,8,.1,3.2)}" fill="#d9707a"/>`],
+};
+const VES={
+ Japanese:{b:'#efe6d2',r:'#a77b5f',d:'speck'},Chinese:{b:'#fffdf8',r:'#0078bf',d:'rings'},Korean:{b:'#fffdf8',r:'#00838a',d:'line',pot:'#3e302c',lip:'#5b4741'},
+ Thai:{b:'#cfe6d2',r:'#6fae8a',d:'thin'},'Southeast Asian':{b:'#fffdf8',r:'#00838a',d:'line',leaf:1},Indian:{b:'#d9dee2',r:'#9aa4ab',d:'steel'},
+ Italian:{b:'#fffdf8',r:'#0078bf',d:'double'},American:{b:'#fffdf8',r:'#f15060',d:'line'},British:{b:'#fffdf8',r:'#0078bf',d:'dots'},
+ Mediterranean:{b:'#e48659',r:'#fffaf0',d:'dots',w:'#f6e8d6'},Mexican:{b:'#d9764a',r:'#ffd23f',d:'dots',w:'#f4e2cc'},Cajun:{b:'#2f6fb5',r:'#fff',d:'enamel',w:'#fbfaf5'},
+ Scandinavian:{b:'#f4f3ef',r:'#9fb2c4',d:'thin'},Hungarian:{b:'#fffdf8',r:'#d8342c',d:'folk'},'Backyard grill':{b:'#fbf8f0',r:'#ddd3bd',d:'fluted'}};
+function deco(V,q,R0){const r=R0/47;let s='';const c=(rr,w,col=V.r,o=1)=>`<circle r="${f1(rr*r)}" fill="none" stroke="${col}" stroke-width="${w}" opacity="${o}"/>`;
+ switch(V.d){case'rings':s=c(44,1.6)+c(41,.7);break;case'double':s=c(44.6,2.6)+c(40.8,.9);break;case'line':s=c(44.4,1.5);break;case'thin':s=c(42.5,.7);break;
+ case'dots':for(let i=0;i<30;i++){const a=i/30*6.283;s+=`<circle cx="${f1(Math.cos(a)*43.2*r)}" cy="${f1(Math.sin(a)*43.2*r)}" r="1.3" fill="${V.r}"/>`}break;
+ case'speck':for(let i=0;i<46;i++){const a=q()*6.283,d=Math.sqrt(q())*46*r;s+=`<circle cx="${f1(Math.cos(a)*d)}" cy="${f1(Math.sin(a)*d)}" r="${f1(.3+q()*.45)}" fill="${V.r}" opacity=".8"/>`}s+=c(46.4,1.2);break;
+ case'steel':s=c(46,.9,'#fff',.8)+c(43.5,.8,'#fff',.6)+c(40.6,.7,'#9aa4ab')+`<path d="M${f1(-30*r)} ${f1(-32*r)}A44 44 0 0 1 ${f1(20*r)} ${f1(-39*r)}" stroke="#fff" stroke-width="2.4" fill="none" opacity=".8"/>`;break;
+ case'enamel':for(let i=0;i<40;i++){const a=q()*6.283,d=(41+q()*5)*r;s+=`<circle cx="${f1(Math.cos(a)*d)}" cy="${f1(Math.sin(a)*d)}" r="${f1(.3+q()*.4)}" fill="#fff"/>`}s+=c(46.6,1.4,'#1a3f73');break;
+ case'folk':for(let i=0;i<8;i++){const a=i/8*6.283,x=Math.cos(a)*43*r,y=Math.sin(a)*43*r;s+=`<g transform="translate(${f1(x)} ${f1(y)}) rotate(${f1(a*57.3)})"><path d="M0 0q-3-4-6-1M0 0q3-4 6-1" stroke="#2e8b3a" stroke-width="1" fill="none"/>${[0,72,144,216,288].map(k=>`<circle cx="${f1(Math.cos(k/57.3)*1.8)}" cy="${f1(Math.sin(k/57.3)*1.8)}" r="1.15" fill="#d8342c"/>`).join('')}<circle r=".9" fill="#ffb511"/></g>`}break;
+ case'fluted':for(let i=0;i<48;i++){const a=i/48*6.283;s+=`<path d="M${f1(Math.cos(a)*40*r)} ${f1(Math.sin(a)*40*r)}L${f1(Math.cos(a)*47*r)} ${f1(Math.sin(a)*47*r)}" stroke="#e3d8c0" stroke-width=".8"/>`}s+=c(40,.8,'#e3d8c0');break}
+ return s}
+const SPEC={salmon:['salmon',1,1.25],'white fish':['fish',1,1.3],egg:['egg',1,1],chicken:['chicken',5,1.2],beef:['beef',5,1.15],pork:['pork',5,1],shrimp:['shrimp',5,1.1],sausage:['sausage',5,1],tofu:['tofu',5,1],'fish cakes':['fishcake',3,1],lamb:['lamb',2,1],sardines:['sardine',3,1],anchovy:['anchovy',3,.9],tuna:['tuna',4,1],turkey:['chicken',4,1.4],
+ kale:['kale',4,1],'bok choy':['bokchoy',3,1],tomato:['tomato',4,1],avocado:['avocado',2,.9],cucumber:['cucumber',4,1],broccolini:['broccolini',3,1],cauliflower:['cauli',3,1.1],carrot:['carrot',4,1],mushroom:['mushroom',4,1],'green beans':['greenbean',5,1],corn:['corn',6,1],eggplant:['eggplant',4,1],zucchini:['zucchini',4,1],peach:['wedge',3,1],apricot:['wedge',3,.9,['#ffc06a','#ff9a2f']],strawberry:['strawberry',4,1],watermelon:['watermelon',2,1],'blood orange':['orange',3,1],apple:['apple',3,1],fennel:['fennel',4,1],olives:['olive',5,1],chickpeas:['chickpea',7,1],beans:['bean',10,1],kimchi:['kimchi',3,1],onion:['onion',4,1],'rice cakes':['ricecake',6,1],celery:['celery',3,1],'jalapeño':['jalapeno',4,1],nuts:['nut',4,1],peas:['pea',12,1],spinach:['herb',6,1.1],cabbage:['slaw',5,1],lettuce:['leaf',4,1],potato:['potato',4,1],capers:['caper',8,1],nori:['nori',3,1],
+ scallion:['scallion',8,1],sesame:['sesame',14,1],chili:['chili',6,1],parmesan:['parm',12,1],feta:['crumble',6,1],'goat cheese':['crumble',6,1],dill:['dill',6,1],peanut:['peanut',8,1],basil:['herb',4,.8],'sichuan pepper':['fleck',8,1],ginger:['ginger',6,1]};
+const PROT=['salmon','white fish','egg','chicken','beef','pork','shrimp','sausage','tofu','fish cakes','lamb','sardines','anchovy','tuna','turkey'];
+const VEGS=['kale','bok choy','tomato','avocado','cucumber','broccolini','cauliflower','carrot','mushroom','green beans','corn','eggplant','zucchini','peach','apricot','strawberry','watermelon','blood orange','apple','fennel','olives','chickpeas','beans','kimchi','onion','rice cakes','celery','jalapeño','nuts','peas','spinach','cabbage','lettuce','potato','capers','nori'];
+const GARN=['scallion','sesame','chili','parmesan','feta','goat cheese','dill','peanut','basil','sichuan pepper','ginger'];
+function put(q,key,n,rad,av,s=1,o={}){const it=IT[key];if(!it||n<1)return'';const r=it[0]*s,cx=o.cx||0,cy=o.cy||0,rx=o.rx??rad,ry=o.ry??rad;const pts=[];let t=0;
+ while(pts.length<n&&t<n*60){t++;const a=q()*6.2832,d=Math.sqrt(q());const x=cx+Math.cos(a)*d*rx,y=cy+Math.sin(a)*d*ry;
+  if(o.free||av.every(p=>(p[0]-x)**2+(p[1]-y)**2>((r+p[2])*(o.tight||.8))**2)){pts.push([x,y]);if(!o.free)av.push([x,y,r])}}
+ return pts.map(([x,y])=>G(x,y,o.rot??q()*360,s,it[1](q,...(o.args||[])))).join('')}
+function tops(m,q,av,rad,o={}){const t=m.t,sk=o.skip||[],ok=k=>t.includes(k)&&!sk.includes(k);
+ const p=PROT.filter(ok).slice(0,2),v=VEGS.filter(ok).slice(0,3),g=GARN.filter(ok).slice(0,3);if(ok('mixed veg'))v.push('carrot','broccolini');
+ let ps='',vs='',gs='';const area={cx:o.cx,cy:o.cy,rx:o.rx,ry:o.ry};
+ for(const k of p){const[sp,n,sc,a]=SPEC[k];ps+=put(q,o.pk?.[k]||sp,Math.max(1,Math.round(n*(o.pn||1))),rad,av,sc*(o.ps||1),{...area,args:a})}
+ for(const k of v){const[sp,n,sc,a]=SPEC[k];vs+=put(q,sp,Math.max(1,Math.round(n*(o.vn||1))),rad,av,sc*(o.vs||1),{...area,args:a})}
+ for(const k of g){const[sp,n,sc,a]=SPEC[k];gs+=put(q,sp,n,rad*1.05,av,sc,{...area,free:1,args:a})}
+ return vs+ps+gs}
+function sauce(m){const l=m.n.toLowerCase(),t=m.t;
+ const S=[[/mac/,'#ffb02e'],[/nerano/,'#e5e8b4'],[/green pasta/,'#7cc46a'],[/cottage|nduja/,'#f4896b'],[/turkish/,'#fbf0dc'],[/korma|pasanda/,'#f4c766'],[/tikka|madras|achari/,'#e8642c'],[/ceylon/,'#f0a02a'],[/thai red/,'#ef5b3f'],[/japanese curry/,'#8a5532'],[/lentil|dal\b/,'#f5b532'],[/soondubu/,'#e2452f'],[/texas chili/,'#8f3424'],[/sukiyaki/,'#b5824e'],[/gumbo|nihari/,'#7c4426'],[/congee|cauliflower potato/,'#f6efdc'],[/chicken soup/,'#f4dc95'],[/stroganoff|marsala/,'#d9b48a'],[/dan dan|mala|kung pao|mapo|spicy wonton|fish fragrant/,'#d8392b'],[/paprika/,'#d8452c'],[/coconut|ginger garlic shrimp/,'#f6e6bd'],[/dakgalbi|mapo ragu/,'#d9412b'],[/pepper steak|beijing|braised ribs|lu rou fan|glazed salmon/,'#8a4a2a'],[/scallion/,'#7fbf5a'],[/vinegar chicken/,'#d9c36a'],[/jambalaya/,'#d8743a']];
+ for(const[r,c]of S)if(r.test(l))return c;if(t.includes('tomato'))return'#e0402c';if(t.includes('cream'))return'#f6e7c4';return null}
+function riceM(q,x,y,r,col='#fffdf6',gr='#ece2cc'){let s=`<path d="${blob(x,y,r,q,9,.1)}" fill="${col}" stroke="#e3d8c0" stroke-width=".6"/>`;const n=Math.round(r*1.3);for(let i=0;i<n;i++){const a=q()*6.28,d=Math.sqrt(q())*r*.85,px=f1(x+Math.cos(a)*d),py=f1(y+Math.sin(a)*d);s+=`<ellipse cx="${px}" cy="${py}" rx="1.3" ry=".55" transform="rotate(${f1(q()*180)} ${px} ${py})" fill="${gr}"/>`}return s}
+function strands(q,n,rad,col,w){let s='';for(let i=0;i<n;i++){const a=q()*6.28,d=q()*rad*.6,x=Math.cos(a)*d,y=Math.sin(a)*d,b=q()*6.28,L=rad*.9;s+=`<path d="M${f1(x-Math.cos(b)*L/2)} ${f1(y-Math.sin(b)*L/2)}q${f1((q()-.5)*L)} ${f1((q()-.5)*L)} ${f1(Math.cos(b)*L)} ${f1(Math.sin(b)*L)}" stroke="${col}" stroke-width="${w}" fill="none" stroke-linecap="round"/>`}return s}
+function mini(q,x,y,r,fill,inner=''){return `<circle cx="${f1(x+1.5)}" cy="${f1(y+2)}" r="${r}" fill="url(#ht)" opacity=".45"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${r}" fill="#fffdf8" stroke="#e3d8c0" stroke-width=".6"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.78)}" fill="${fill}"/>${inner}`}
+function food(m,q){const l=m.n.toLowerCase(),b=m.b,sc=sauce(m),av=[];let s='';const t=m.t;
+ const pool=(r,x=0,y=0,j=.14)=>sc?`<path d="${blob(x,y,r,q,9,j)}" fill="${sc}"/>`:'';
+ if(b==='rice'){
+  if(/lu rou fan|braised ribs/.test(l)){s+=riceM(q,0,0,27);s+=pool(14,3,-2,.3);s+=tops(m,q,av,17,{ps:.75,pn:1.6,skip:['bok choy']});if(t.includes('bok choy'))s+=put(q,'bokchoy',3,26,av,1.1,{cx:0,cy:0});s+=put(q,'egg',1,8,av,.8,{cx:-8,cy:8})}
+  else if(/hainanese/.test(l)){s+=riceM(q,-9,0,18,'#fbf3d8','#ead9a8');s+=put(q,'fish',3,12,av,1,{cx:12,cy:0,args:[]}).replace(/#fbf1df/g,'#fff3dc');s+=put(q,'cucumber',4,30,av,1);s+=`<circle cx="-22" cy="-20" r="6" fill="#fffdf8" stroke="#e3d8c0" stroke-width=".5"/><circle cx="-22" cy="-20" r="4.6" fill="#7fbf5a"/>`}
+  else{s+=pool(26,6,2);s+=riceM(q,-8,2,19);s+=tops(m,q,av,22,{cx:6,cy:-2})}}
+ else if(b==='bowl'){s+=riceM(q,0,0,32);const ks=[...PROT,'avocado','cucumber','kimchi','cabbage','nori','feta'].filter(k=>t.includes(k)).slice(0,5);const n=ks.length||1,o0=q()*6.28;
+  ks.forEach((k,i)=>{const a=o0+i/n*6.283,cx=Math.cos(a)*16,cy=Math.sin(a)*16;const[sp,c,sc]=SPEC[k];s+=put(q,sp,k==='salmon'?3:Math.min(c,5),10,av,k==='salmon'?.62:sc*.9,{cx,cy,tight:.6})});
+  if(t.includes('yogurt'))s+=`<path d="M-14 -2q7-8 14 0t14 0" stroke="#fffdf6" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;s+=put(q,'sesame',16,30,av,1,{free:1});s+=put(q,'scallion',6,28,av,1,{free:1})}
+ else if(b==='curry'){s+=pool(29,7,0,.12);s+=riceM(q,-15,5,17);s+=tops(m,q,av,17,{cx:9,cy:-1,pn:.9});
+  if(/korma|tikka|pasanda/.test(l))s+=`<path d="M4 -8q8-4 12 3t-6 9" stroke="#fffaf0" stroke-width="2" fill="none" stroke-linecap="round" opacity=".9"/>`;s+=put(q,'herb',4,20,av,.7,{cx:9,free:1,args:['#2e8b3a']})}
+ else if(b==='pasta'){s+=pool(30,0,0,.12);const L=l;
+  if(/spaghetti|puttanesca|green pasta|zucchini and cherry/.test(L))s+=strands(q,16,30,/green/.test(L)?'#c9e38a':'#f6cf6a',2.2);
+  else if(/ravioli/.test(L))s+=put(q,'ravioli',6,22,av,1);else if(/tortellini/.test(L))s+=put(q,'tortellini',11,24,av,1.1);
+  else if(/mac/.test(L))s+=put(q,'elbow',22,25,av,1,{tight:.5});else s+=put(q,'rig',17,25,av,1,{tight:.62});
+  if(t.includes('béchamel'))s+=put(q,'melt',4,22,av,.9,{free:1}).replace(/#ffd56b/g,'#fbf0d4');
+  if(/meatball/.test(L))s+=put(q,'ball',5,22,av,1.1);if(/tenders/.test(L))s+=put(q,'tender',3,22,av,1);
+  s+=tops(m,q,av,24,{skip:/meatball|tenders/.test(L)?['beef','chicken']:/bolognese/.test(L)?['beef']:[],pk:{beef:'mince'},pn:.8});if(/bolognese|turkish/.test(L))s+=put(q,'mince',16,24,av,1.2,{free:1})}
+ else if(b==='noodles'){s+=pool(30);const w=/pad see ew/.test(l)?3.6:1.8,c=/pad see ew/.test(l)?'#d9a560':'#f1c661';s+=strands(q,15,30,c,w);s+=tops(m,q,av,24,{skip:/dan dan/.test(l)?['pork']:[]});if(/dan dan/.test(l))s+=put(q,'mince',16,14,av,1.2,{free:1})+put(q,'bokchoy',2,26,av,1)}
+ else if(b==='soup'){s+=`<circle r="37" fill="${sc||'#f3dfa6'}"/><path d="M-26-20a34 34 0 0 1 30-12" stroke="#fff" stroke-width="2.2" fill="none" opacity=".3" stroke-linecap="round"/>`;
+  if(/lentil|dal/.test(l))s+=put(q,'fleck',40,32,av,1.1,{free:1,args:['#e08a22']});
+  if(/gumbo/.test(l))s+=riceM(q,0,0,11);if(/congee/.test(l))s+=put(q,'fleck',20,30,av,.9,{free:1,args:['#efe4c6']});
+  if(/soondubu/.test(l))s+=put(q,'silken',4,20,av,1)+`<circle cx="4" cy="-4" r="4.2" fill="#ffb511"/>`;
+  if(/sukiyaki/.test(l))s+=strands(q,6,24,'#f7f1e1',1.4)+put(q,'tofu',3,24,av,1.2)+put(q,'leaf',3,26,av,.8,{args:['#2f8f4e','#7fc28f']});
+  if(/texas chili/.test(l))s+=put(q,'crouton',5,26,av,1.6,{args:[]}).replace(/#e2a95a/g,'#f2c35a');
+  if(/nihari/.test(l))s+=put(q,'ginger',10,26,av,1.4,{free:1});
+  s+=tops(m,q,av,27,{skip:['rice','potato'].concat(/chili/.test(l)?['beef']:[]),pk:{beef:/chili/.test(l)?'mince':'beef'}});if(/chili/.test(l))s+=put(q,'mince',22,26,av,1.3,{free:1});
+  if(/potato/.test(l)&&/cauliflower/.test(l))s+=put(q,'fleck',14,26,av,1.2,{free:1,args:['#6aa84f']})}
+ else if(b==='salad'){
+  if(/sourdough/.test(l)){s+=`<path d="${blob(0,0,28,q,9,.08,21)}" fill="#c8833c"/><path d="${blob(0,0,24,q,9,.1,17)}" fill="#f2d79e"/>`;s+=put(q,'eggbit',9,20,av,1.3,{ry:14})+put(q,'herb',5,20,av,.7,{free:1,args:['#4f9a4a']})}
+  else{const greens=t.includes('kale')?['kale',12,1.2]:['leaf',11,1];s+=put(q,greens[0],greens[1],27,av,greens[2],{tight:.35});if(greens[0]==='leaf')s+=put(q,'leaf',5,24,av,.8,{tight:.3,args:['#3ea85f','#9ed6a4']});
+   if(/farro/.test(l))s+=put(q,'bean',18,26,av,.7,{free:1,args:['#c79a5c']});if(/cheeseburger/.test(l))s+=put(q,'crouton',4,22,av,1)+put(q,'melt',3,20,av,.5,{free:1});
+   s+=tops(m,q,[],24,{skip:['lettuce','kale'],vn:1,pn:.8})}}
+ else if(b==='bread'){
+  if(/burger/.test(l)){const fishy=/tilapia|salmon/.test(l);s+=`<circle cx="-7" cy="1" r="22" fill="${fishy?'#e0a04a':'#7d3b2c'}"/><path d="${blob(-8,0,20,q,9,.06)}" fill="#e8a54a"/><path d="${blob(-11,-4,11,q,7,.2)}" fill="#f3c26f" opacity=".8"/>`;
+   if(!fishy)s+=put(q,'sesame',14,16,av,1.2,{cx:-8,free:1});if(t.includes('cabbage'))s+=put(q,'slaw',9,10,av,1.1,{cx:22,cy:8,free:1});else s+=put(q,'potato',6,10,av,.8,{cx:22,cy:6,free:1}).replace(/#f0c463/g,'#f6cf6a')}
+  else if(/wrap/.test(l)){for(const[x,y,a]of[[-4,-9,-18],[3,10,-8]])s+=G(x,y,a,1,`<rect x="-24" y="-8" width="44" height="16" rx="8" fill="#f1d9a6" stroke="#dbb878" stroke-width=".8"/><rect x="-6" y="-8.4" width="14" height="16.8" fill="#fffaf0" opacity=".9"/><ellipse cx="20" cy="0" rx="4" ry="7" fill="#efc27a"/><ellipse cx="21" cy="-2" rx="1.6" ry="2.4" fill="#3ea85f"/><ellipse cx="21" cy="3" rx="1.4" ry="2" fill="#f15060"/>`);
+   if(t.includes('cucumber')||t.includes('lettuce'))s+=put(q,'cucumber',3,10,av,1,{cx:20,cy:-20,free:1})+put(q,'tomato',2,8,av,.9,{cx:24,cy:-14,free:1})}
+  else if(/toast/.test(l)){s+=put(q,'pita',5,20,av,1.5,{cx:-6,tight:.5}).replace(/#f2d39a/g,'#f0a06a').replace(/#d9ac62/g,'#d9782f');s+=put(q,'sesame',20,22,av,1.3,{cx:-6,free:1});if(t.includes('cabbage'))s+=put(q,'slaw',10,12,av,1.1,{cx:20,cy:10,free:1})}
+  else if(/tacos/.test(l)){for(const[x,y,a]of[[-12,-12,30],[12,-8,150],[0,14,270]])s+=G(x,y,a,1,`<path d="M-14 0a14 14 0 0 0 28 0z" fill="#f3dc9a" stroke="#d9b45e" stroke-width=".8"/><path d="M-11 0q11 5 22 0" stroke="#7d3b2c" stroke-width="4" fill="none"/><path d="M-8 1h16" stroke="#9cc95a" stroke-width="1.6" stroke-dasharray="2 2"/>`);s+=put(q,'lime',2,8,av,1,{cx:22,cy:16,free:1})}
+  else{s+=mini(q,-12,-6,17,'#e9d77a',put(q,'sardine',2,8,av,1,{cx:-12,cy:-6,free:1})+put(q,'olive',3,10,av,1,{cx:-12,cy:-6,free:1}));s+=put(q,'crouton',3,12,[],3.2,{cx:16,cy:12,free:1}).replace(/#e2a95a/g,'#e9c17d')}}
+ else if(b==='potato'){
+  if(/jacket/.test(l)){s+=`<path d="${blob(0,0,27,q,9,.07,21)}" fill="#8e5d38"/><path d="${blob(0,0,18,q,8,.12,13)}" fill="#f6dc94"/>`;
+   if(t.includes('beans'))s+=`<path d="${blob(0,0,14,q,8,.2,10)}" fill="#e2572d"/>`+put(q,'bean',14,12,av,1,{ry:8,args:['#f07a45']});else s+=put(q,'salmon',3,12,av,.55,{ry:8})+`<path d="${blob(4,-2,5,q,6,.3)}" fill="#fffdf6"/>`+put(q,'dill',5,14,av,1,{free:1})}
+  else if(/steak/.test(l)){s+=G(-6,-4,0,1,`<path d="${blob(0,0,17,q,8,.06,11)}" fill="#6e3123"/>`+[-10,-4,2,8].map(x=>`<rect x="${x}" y="-10" width="5" height="20" fill="#c45a4f" opacity=".85"/><rect x="${x+1}" y="-7" width="3" height="14" fill="#e67a7f"/>`).join(''));s+=`<path d="${blob(14,14,12,q,8,.2)}" fill="#fbf3dc"/>`;s+=put(q,'broccolini',3,10,av,1.2,{cx:-6,cy:20,free:1})+put(q,'anchovy',2,6,av,.8,{cx:14,cy:14,free:1})}
+  else if(/mash/.test(l)){s+=`<path d="${blob(-12,6,15,q,9,.18)}" fill="#fbf3dc"/><circle cx="-12" cy="5" r="3" fill="#ffd23f"/>`;s+=G(10,-6,q()*40-20,1.7,IT.salmon[1](q))+`<path d="M2 6q8 6 18-2" stroke="#e8f2d0" stroke-width="3" fill="none" stroke-linecap="round"/>`+put(q,'dill',6,26,av,1,{free:1})}
+  else if(/smoked salmon/.test(l)){s+=put(q,'potato',7,26,av,1.5);s+=put(q,'salmon',4,22,av,.7,{free:1});s+=put(q,'caper',10,24,av,1,{free:1})+put(q,'dill',8,26,av,1,{free:1})+`<path d="M-14 12q14 8 26-4" stroke="#fffdf6" stroke-width="2.6" fill="none" stroke-linecap="round"/>`}
+  else{s+=pool(29);s+=strands(q,14,28,'#f3c862',2.2);s+=tops(m,q,av,24,{skip:['potato'],pk:{pork:'mince'},pn:2.4})}}
+ else if(b==='dumplings'){s+=sc?`<circle r="36" fill="${sc}"/>`:`<circle r="36" fill="#f4e6be"/>`;for(let i=0;i<7;i++){const a=i/7*6.283+q();s+=G(Math.cos(a)*(i?20:0),Math.sin(a)*(i?20:0),q()*360,1,IT.wonton[1](q))}s+=put(q,'scallion',10,30,av,1,{free:1})+(sc?put(q,'sesame',12,30,av,1,{free:1}):'')}
+ else if(b==='plate'){
+  if(/dakgalbi/.test(l)){s+=pool(30);s+=tops(m,q,av,26,{pn:1.4});s+=put(q,'melt',5,20,av,1.1,{free:1}).replace(/#ffd56b/g,'#fff3c4')}
+  else if(/thigh|chicken legs|marsala/.test(l)){s+=pool(28);s+=put(q,'thigh',/legs/.test(l)?2:3,18,av,1.15,{tight:.7});s+=tops(m,q,av,26,{skip:['chicken'],vn:1.2})}
+  else if(/salmon|fish/.test(l)&&!/fish fragrant/.test(l)){s+=pool(24);s+=G(-4,-2,q()*30-15,1.9,IT[t.includes('salmon')?'salmon':'fish'][1](q));s+=tops(m,q,av,28,{skip:['salmon','white fish']})}
+  else if(/eggplant parmesan/.test(l)){s+=pool(28)}
+  else{s+=pool(29);s+=tops(m,q,av,25,{pn:1.2});if(/rice cakes|mapo ragu/.test(l))s+=put(q,'kale',4,24,av,1)}}
+ return s}
+function bakeFood(m,q){const l=m.n.toLowerCase(),t=m.t,sc=sauce(m)||'#f2c35a',av=[];let s=`<rect x="-40" y="-27" width="80" height="54" rx="7" fill="${sc}"/>`;const A={rx:36,ry:23};
+ if(/ziti/.test(l))s+=put(q,'rig',18,0,av,1.1,{...A,tight:.6});
+ if(/eggplant/.test(l))s+=put(q,'eggplant',6,0,av,2.2,{...A,tight:.6}).replace(/#f1e2bd/g,'#d9a35e');
+ if(/sheet pan/.test(l))s=`<rect x="-40" y="-27" width="80" height="54" rx="3" fill="#b8c0c6"/>`+put(q,'thigh',4,0,av,1.15,{...A})+put(q,'corn',12,0,av,1.3,{...A,free:1})+put(q,'jalapeno',8,0,av,1.1,{...A,free:1});
+ else if(/cauliflower/.test(l))s+=put(q,'cauli',7,0,av,2,{...A,tight:.6})+put(q,'ball',5,0,av,1.1,{...A})+put(q,'pea',14,0,av,1,{...A,free:1});
+ else if(/coconut fish/.test(l))s+=put(q,'fish',3,0,av,1.3,{...A})+put(q,'tomato',8,0,av,1.2,{...A})+put(q,'herb',6,0,av,.8,{...A,free:1});
+ else if(/cowboy/.test(l))s+=put(q,'bean',22,0,av,1.2,{...A,free:1})+put(q,'pita',4,0,av,1,{...A,free:1}).replace(/#f2d39a/g,'#f3dc9a');
+ if(t.includes('mozzarella')||t.includes('cheddar')||/cowboy|cauliflower cheese/.test(l))s+=put(q,'melt',8,0,av,1.3,{...A,free:1});
+ s+=put(q,'fleck',16,0,av,1.4,{...A,free:1,args:['#b5652a']});return s}
+function boardFood(m,q){const l=m.n.toLowerCase(),t=m.t,av=[];let s='';
+ if(/thanksgiving/.test(l)){s+=`<path d="${blob(-12,0,19,q,9,.08,14)}" fill="#b56e2f"/><path d="${blob(-14,-3,12,q,8,.12,8)}" fill="#d98f45"/><path d="M4 -6q10-2 12 4M4 6q10 2 12-4" stroke="#b56e2f" stroke-width="5" stroke-linecap="round"/><circle cx="17" cy="-2" r="2.2" fill="#fffaf0"/><circle cx="17" cy="2" r="2.2" fill="#fffaf0"/>`+mini(q,28,-20,9,'#c4202f')+mini(q,30,18,9,'#3c9a48',put(q,'greenbean',3,4,av,.6,{cx:30,cy:18,free:1}))+mini(q,-30,-24,8,'#8a5a2a')+put(q,'roastpot',4,8,av,.9,{cx:-30,cy:22,free:1}).replace(/#e6a84a/g,'#f2deb0')}
+ else if(/roast dinner/.test(l)){s+=put(q,'roastbeef',3,14,av,1.3,{cx:-12,cy:-4})+put(q,'roastpot',5,12,av,1.2,{cx:16,cy:6})+put(q,'carrot',6,12,av,1.1,{cx:-10,cy:18,free:1})+mini(q,26,-20,9,'#6b3a22')+`<ellipse cx="0" cy="-22" rx="9" ry="7" fill="#e7b46a"/><ellipse cx="0" cy="-22" rx="5" ry="3.6" fill="#f6dfa8"/>`}
+ else if(/bbq with/.test(l)){s+=put(q,'hotdog',2,14,av,1,{cx:-14,cy:-8,rot:-20,tight:.4})+put(q,'skewer',2,14,av,1,{cx:14,cy:-12,rot:25,args:['#8a4532']})+put(q,'skewer',2,12,av,1,{cx:10,cy:12,rot:-15,args:['#e7a24e']})+put(q,'watermelon',3,10,av,1.1,{cx:-20,cy:16})+put(q,'zucchini',3,8,av,1,{cx:28,cy:20,free:1})}
+ else if(/hand rolls/.test(l)){s+=put(q,'cone',/mapo/.test(l)?3:5,26,av,1.2,{cx:/mapo/.test(l)?12:0,tight:.6}).replace(/#ff7b8c/g,/tuna/.test(l)?'#d93b55':'#ff7b8c');if(/mapo/.test(l))s+=mini(q,-18,0,18,'#d8392b',put(q,'tofu',5,10,av,1,{cx:-18,free:1})+put(q,'fleck',8,10,av,1,{cx:-18,free:1}));s+=mini(q,30,-22,6,'#3b2418')}
+ else if(/on the grill/.test(l)){s+=put(q,'rib',2,14,av,1.3,{cx:-12,cy:-6,tight:.5})+put(q,'hotdog',2,12,av,.8,{cx:14,cy:-14,rot:10,tight:.4}).replace(/#e8b264/g,'#a83c2c')+put(q,'eggplant',3,10,av,1.6,{cx:14,cy:14})+put(q,'zucchini',4,12,av,1.3,{cx:-16,cy:18})}
+ else if(/bo ssam|bulgogi/.test(l)){s+=put(q,'leaf',5,22,av,1.6,{cx:-6,tight:.5,args:['#9bd46a','#e0f4c0']})+put(q,'pork',6,16,av,1,{cx:-6,free:1})+mini(q,28,-18,9,'#fffdf6',riceM(q,28,-18,6,/purple/.test(l)?'#7a3b6b':'#fffdf6',/purple/.test(l)?'#5e2a52':'#ece2cc'))+mini(q,30,16,7,'#d9412b');if(t.includes('fish cakes'))s+=put(q,'fishcake',3,8,av,1,{cx:-28,cy:22,free:1})}
+ else if(/pani puri/.test(l)){s+=put(q,'puri',8,16,av,1.2,{cx:-12,tight:.6})+put(q,'tandoori',3,12,av,1,{cx:20,cy:4})+mini(q,24,-22,7,'#3f8a3c')+mini(q,6,24,7,'#7a3a22')}
+ else if(/spread/.test(l)){s+=mini(q,-18,-12,13,'#d8c49a','<path d="M-24 -14q6 5 12 0" stroke="#7a8a3a" stroke-width="1.4" fill="none"/>')+mini(q,8,-18,10,'#fffaf0')+mini(q,26,6,9,'#3b3a2e',put(q,'olive',4,5,av,.8,{cx:26,cy:6,free:1}))+put(q,'falafel',5,10,av,1,{cx:-6,cy:16,tight:.6})+put(q,'pita',4,10,av,1,{cx:-28,cy:18,free:1})}
+ else{const pr=PROT.filter(k=>t.includes(k));const cols=['#d8392b','#8a4a2a','#3c9a48'];s+=mini(q,-16,-10,18,'#fffdf6',riceM(q,-16,-10,13));let i=0;for(const[k,x,y]of[[pr[0],16,-14],[t.includes('green beans')?'green beans':pr[1],12,18]]){if(!k)continue;const[sp,n,sc,a]=SPEC[k];s+=mini(q,x,y,15,cols[i++],put(q,sp,Math.min(n,4),9,[],sc*.8,{cx:x,cy:y,args:a}))}if(t.includes('pork')&&/lu rou fan/.test(l))s+=put(q,'pork',4,8,[],.6,{cx:-16,cy:-10,free:1})}
+ return s}
+function plate(m,px,opt={}){
+ const q=RNG(HS(m.n+'|'+m.m+'|'+m.i)),V=VES[m.c]||VES.American,b=m.b,rot=f1(q()*360);let s='';
+ if(b==='bake'){const dc={Italian:['#fffdf8','#0078bf'],Mexican:['#c9683e','#e48659'],British:['#fffdf8','#914e72'],'Southeast Asian':['#ff6c2f','#d4521c'],American:['#9aa3a9','#7d868c']}[m.c]||['#fffdf8','#0078bf'];
+  const a=f1(q()*50-25);s=`<g transform="rotate(${a})"><rect x="-49" y="-33" width="102" height="72" rx="12" fill="url(#ht)" opacity=".55" transform="translate(3 4)"/><rect x="-55" y="-10" width="110" height="20" rx="6" fill="${dc[1]}"/><rect x="-48" y="-34" width="96" height="68" rx="11" fill="${dc[0]}" stroke="${dc[1]}" stroke-width="2.4"/>${bakeFood(m,q)}</g>`}
+ else if(b==='board'){const a=f1(q()*50-25);s=`<g transform="rotate(${a})"><rect x="-49" y="-37" width="102" height="80" rx="12" fill="url(#ht)" opacity=".55" transform="translate(3 4)"/><rect x="-50" y="-38" width="100" height="76" rx="11" fill="#d9a35f"/><rect x="-50" y="-38" width="100" height="76" rx="11" fill="url(#wd)"/><circle cx="43" cy="0" r="2.6" fill="#8a5a2a"/>${boardFood(m,q)}</g>`}
+ else{const bowl=/bowl|soup|noodles|dumplings/.test(b);const pot=b==='soup'&&V.pot;
+  s=`<circle cx="3.5" cy="4.5" r="47" fill="url(#ht)" opacity=".55"/><circle r="47" fill="${pot?V.pot:V.b}"/>`;
+  if(bowl){s+=pot?`<circle r="42" fill="${V.lip}"/>`:deco(V,q,47)+`<circle r="41.5" fill="${V.w||V.b}" stroke="rgba(28,23,51,.12)" stroke-width="1.2"/>`;s+=`<circle r="39.5" fill="${V.w||'#fffdf8'}"/>`}
+  else s+=deco(V,q,47)+`<circle r="38.5" fill="${V.w||V.b}"/><circle r="38.5" fill="none" stroke="rgba(28,23,51,.1)" stroke-width="1.4"/>`;
+  if(V.leaf&&!bowl)s+=`<g transform="rotate(${f1(q()*180)})"><path d="M-38 0Q0-40 38 0Q0 40-38 0z" fill="#3f9a55"/><path d="M-34 0H34" stroke="#7cc88a" stroke-width="1"/></g>`;
+  s+=`<g transform="rotate(${rot})">${food(m,q)}</g>`}
+ return `<svg viewBox="-60 -60 120 120" ${px?`width="${px}" height="${px}"`:''} aria-hidden="true" focusable="false">${s}</svg>`}
+const PC=new Map();const plateC=(m)=>PC.get(m.i)||(PC.set(m.i,plate(m)),PC.get(m.i));
+const latest=f=>{const a=famOf(f);return a[a.length-1]};
+
+/* ---------- stats ---------- */
+const asiaN=M.filter(m=>ASIA.has(m.c)).length,asiaP=Math.round(asiaN/N*100);
+const rice=IC.rice||0,salmon=famOrTag('salmon');function famOrTag(k){return M.filter(m=>m.t.includes(k))}
+const memN=M.filter(m=>m.s==='From memory').length,memP=Math.round(memN/N*100);
+const topDish=fams.filter(([f])=>!CAT.has(f));const hun=M.find(m=>m.c==='Hungarian');
+const rigN=M.filter(m=>/rigatoni|ziti/i.test(m.n)).length,pastaN=M.filter(m=>m.t.includes('pasta')).length;
+const homeN=M.filter(m=>/homemade/i.test(m.n)).length;
+const salN=MON.map((_,k)=>M.filter(m=>m.m===k&&m.b==='salad').length),soupN=MON.map((_,k)=>M.filter(m=>m.m===k&&m.b==='soup').length);
+const bigM=byM.indexOf(Math.max(...byM));
+const tie=topDish.filter(d=>d[1]===topDish[0][1]);
+const bol=famOf('The Bolognese');
+
+/* ---------- wrapped cards ---------- */
+const sv=(m,px)=>plate(m,px);
+const legendC=(list)=>`<div class="leg">${list.map(c=>`<span><i style="--c:${CC[c]}"></i>${esc(c)}</span>`).join('')}</div>`;
+const jar=(name,n,col)=>{const lv=Math.max(.08,n/rice);const h=f1(lv*84);return `<div class="jar"><svg viewBox="0 0 60 120"><rect x="12" y="4" width="36" height="10" rx="3" fill="#1c1733"/><rect x="8" y="14" width="44" height="100" rx="9" fill="rgba(255,250,242,.35)" stroke="#1c1733" stroke-width="2.4"/><rect x="11" y="${f1(110-h)}" width="38" height="${h}" rx="6" fill="${col}"/><rect x="14" y="44" width="32" height="22" rx="2" fill="#fffaf0" stroke="#1c1733" stroke-width="1.2"/><text x="30" y="60" text-anchor="middle" font-size="15" font-weight="800" fill="#1c1733" font-family="Archivo,sans-serif">${n}</text></svg><span>${esc(name)}</span></div>`};
+const JARS=[['rice','#fffaf0'],['chicken','#efc27a'],['beef','#7d3b2c'],['pasta','#ffc64a'],['tomato','#f15060'],['chili','#e02c2c'],['soy sauce','#3b2418'],['potato','#f0c463'],['pork','#a9553a'],['salmon','#ff7b8c']];
+const famShort={'Lu Rou Fan':'Taiwanese lu rou fan','The Bolognese':'The Bolognese','Shawarma night':'Shawarma and kebab wraps'};
+const glowL=['Bolognese and rigatoni','Beef cheeks arrive','Béchamel joins in','Cheeks and béchamel','The house version'];
+const sumTop=byC.slice(0,5),sumDish=topDish.slice(0,5);
+const CARDS=[
+ {c:'#ff48b0',mis:'#0078bf',h:`<div class="tx"><h2>Jenny and Michael, 2026 was delicious.</h2><div class="big">${N}</div><p><b>dinners made from scratch</b>, from a January dakgalbi to a December Ceylon curry. Here's your year at the stove, then every one of those plates, laid out on one very long table.</p></div><div class="pic"><div class="fan" id="fan"></div></div>`},
+ {c:'#fffaf2',mis:'#ff48b0',cls:'cal-on-paper',h:`<div class="tx"><h2>That's ${(N/WEEKS).toFixed(1)} home-cooked dinners a week, all year.</h2><p>${MON[bigM]} came out swinging with ${byM[bigM]}, the busiest month of the year. ${MON[5]} and ${MON[6]} slowed to ${byM[5]} each, and December is only ten days old.</p><p class="note">Each dot is one dinner, coloured by cuisine.</p></div><div class="pic"><div class="cal">${MON.map((_,k)=>`<div class="cr"><span>${MS[k]}</span><div>${M.filter(m=>m.m===k).map(m=>`<i style="--c:${CC[m.c]}" title="${esc(m.n)}"></i>`).join('')}</div><b>${byM[k]}</b></div>`).join('')}</div>${legendC(byC.slice(0,8).map(x=>x[0]))}</div>`},
+ {c:'#ffb511',mis:'#f15060',h:`<div class="tx"><h2>Asia took ${asiaN} of your ${N} dinners.</h2><p>American food was the single biggest category with ${byC[0][1]}, but put China (${IC&&byC.find(x=>x[0]==='Chinese')[1]}), Japan, Korea, Thailand and Southeast Asia together and they win the year at ${asiaP}%. You also had Indian ${byC.find(x=>x[0]==='Indian')[1]} times and Italian ${byC.find(x=>x[0]==='Italian')[1]}.</p><p class="note">${byC.length} cuisines in all. Asian cuisines in red.</p></div><div class="pic"><div class="rk">${byC.map(([c,n])=>`<div class="${ASIA.has(c)?'as':''}"><span>${esc(c)}</span><s style="width:${f1(n/byC[0][1]*100)}%"></s><b>${n}</b></div>`).join('')}</div></div>`},
+ {c:'#00a95c',mis:'#ffe800',h:`<div class="tx"><h2>Rice was on the table ${rice} times.</h2><p>That's ${Math.round(rice/N*100)}% of every dinner you made. Chicken was the most-cooked protein at ${IC.chicken}, beef came next at ${IC.beef}, and ${IC['soy sauce']} dinners leaned on a bottle of soy sauce.</p><p class="note">Ingredients counted by the number of dinners they appeared in.</p></div><div class="pic"><div class="jars">${JARS.map(([k,c])=>jar(k,IC[k]||0,c)).join('')}</div></div>`},
+ {c:'#82d8d5',mis:'#ff48b0',h:`<div class="tx"><h2>Salmon: ${salmon.length} times. About one every ${f1(WEEKS/salmon.length)} weeks.</h2><p>Your favourite way was miso-glazed (${famOf('Miso-glazed salmon').length} times), then Emily Mariko's TikTok rice bowl (${famOf('The Emily Mariko bowl').length}). It also showed up in hand rolls, on a jacket potato, as burgers and baked under a lemon anchovy caper dressing.</p></div><div class="pic"><div class="fil">${salmon.map(m=>`<div><svg viewBox="-15 -12 30 24">${G(0,0,-12,1.15,IT.salmon[1](RNG(m.i+7)))}</svg>${MS[m.m]}</div>`).join('')}</div></div>`},
+ {c:'#2a2540',k:'#fffaf0',mis:'#f15060',h:`<div class="tx"><h2>Your number one dish was a tie.</h2><p>${tie.map(([f,n])=>`${famShort[f]||f}`).join(' and ')}, ${tie[0][1]} times each. Taipei versus Bologna. After February, they pretty much took turns, month by month.</p></div><div class="pic"><div class="tie">${tie.slice(0,2).map(([f])=>{const a=famOf(f),ms=new Set(a.map(m=>m.m));return `<div>${sv(latest(f))}<h3>${esc(famShort[f]||f)}</h3><div class="mo" style="--y:${f==='Lu Rou Fan'?'#ffb511':'#ff48b0'}">${MS.map((x,k)=>`<span class="${ms.has(k)?'y':''}">${x[0]}</span>`).join('')}</div></div>`}).join('')}</div></div>`},
+ {c:'#ffe800',mis:'#0078bf',h:`<div class="tx"><h2>The Bolognese had a glow-up.</h2><p>It started as a plain Bolognese over rigatoni in February. By April it was made with beef cheeks, by June it had a béchamel, and by August it had both. Five versions, one obsession.</p></div><div class="pic"><div class="glow">${bol.map((m,i)=>`<div>${sv(m)}<b>${MON[m.m]}</b><span>${glowL[i]||''}</span></div>`).join('')}</div></div>`},
+ {c:'#ffd3e4',mis:'#00a95c',h:`<div class="tx"><h2>Summer was salads. November was stews.</h2><p>August put ${salN[7]} salads on the table, most of them peaches or apricots with goat cheese or feta. By November the soups and stews took over: chili, nihari, two rounds of sukiyaki, soondubu and a cauliflower potato soup.</p><p class="note">Green dots are salads, brown dots are soups and stews.</p></div><div class="pic"><div class="sea">${MON.map((_,k)=>`<div><div class="up" style="height:${Math.max(...salN)*25}px">${'<i></i>'.repeat(salN[k])}</div><em>${MS[k][0]}</em><div class="dn" style="height:${Math.max(...soupN)*25}px">${'<i></i>'.repeat(soupN[k])}</div></div>`).join('')}</div></div>`},
+ {c:'#914e72',k:'#fffaf0',mis:'#ffb511',h:`<div class="tx"><h2>${memP}% came straight out of your heads.</h2><p>${memN} dinners with no recipe at all. NYT Cooking supplied ${byS.find(x=>x[0]==='NYT Cooking')[1]}, TikTok ${byS.find(x=>x[0]==='TikTok')[1]}, and Smitten Kitchen, Taste, Pinch of Yum, RecipeTin Eats and YouTube one or two each.</p></div><div class="pic"><div class="units">${[...M].sort((a,b)=>srcRank(a.s)-srcRank(b.s)).map(m=>`<i style="--c:${srcCol(m.s)}" title="${esc(m.s)}"></i>`).join('')}</div><div class="leg">${[['From memory','#fffaf0'],['NYT Cooking','#1c1733'],['TikTok','#ff48b0'],['Other sites','#ffb511']].map(([a,c])=>`<span><i style="--c:${c}"></i>${a}</span>`).join('')}</div></div>`},
+ {c:'#ff6c2f',mis:'#ffe800',h:`<div class="tx"><h2>Most unique dinner: ${esc(hun.n.toLowerCase())}.</h2><p>Your only trip to Hungary all year, and the rarest cuisine on the table. Paprika turned up in just ${IC.paprika} dinners in total.</p></div><div class="pic"><div class="uniq">${sv(hun)}<div class="ru">${[[M.find(m=>/pani puri/i.test(m.n)),'Most ambitious','Puri shells and tandoori chicken, from scratch.'],[M.find(m=>/thanksgiving/i.test(m.n)),'Biggest production','Thanksgiving at home. The cranberry sauce was store-bought, and the log admits it.'],[M.find(m=>/sardine/i.test(m.n)),'Boldest snack','A Mediterranean sardine dip, for dinner.']].map(([m,a,b])=>`<div>${sv(m)}<span><b>${a}</b>${b}</span></div>`).join('')}</div></div></div>`},
+ {c:'#0078bf',k:'#fffaf0',mis:'#ff48b0',h:`<div class="tx"><h2>The fine print.</h2><p>A few line items from the year that deserve a mention.</p></div><div class="pic"><div class="rcpt"><h3>J &amp; M KITCHEN</h3><div class="c">Open nightly, Jan to Dec 2026<br>Table for two</div><hr>${[['Rigatoni (or ziti) nights',`x${rigN} of ${pastaN}`],['Burgers, six ways','x'+famOf('Burgers').length],['Sichuan peppercorns','x'+IC['sichuan pepper']],['Gochujang','x'+IC.gochujang],['Kimchi','x'+IC.kimchi],['Coconut milk','x'+IC['coconut milk']],['Béchamel','x'+IC['béchamel']],['"Homemade" in the name','x'+homeN],['Store-bought cranberry','x1'],['Bolognese filed as Indian','x1']].map(([a,b])=>`<div><span>${a}</span><span>${b}</span></div>`).join('')}<hr><div><b>TOTAL DINNERS</b><b>${N}</b></div><div><span>Takeout</span><span>not counted</span></div><hr><div class="c">Thank you, come again</div></div></div>`},
+ {c:'#f15060',mis:'#ffe800',h:`<div class="tx"><h2>Your kitchen personality: the Rice-Cooker Globetrotters.</h2><p>${byC.length} cuisines, ${rice} bowls of rice, ${memP}% from memory. You cook like you travel: often, far, and without a guidebook.</p><div class="cta"><a class="btn" href="#table">See every plate</a><button class="btn o" id="again">Watch again</button></div></div><div class="pic"><div class="sum"><div><h3>Top cuisines</h3><ol>${sumTop.map(([c,n])=>`<li>${esc(c)} (${n})</li>`).join('')}</ol></div><div><h3>On repeat</h3><ol>${sumDish.map(([f,n])=>`<li>${esc(famShort[f]||f)} (${n})</li>`).join('')}</ol></div><div><h3>Dinners</h3><div class="n">${N}</div></div><div><h3>Top ingredient</h3><div class="n">Rice</div></div></div></div>`},
+];
+function srcRank(s){return s==='From memory'?0:s==='NYT Cooking'?1:s==='TikTok'?2:3}
+function srcCol(s){return['#fffaf0','#1c1733','#ff48b0','#ffb511'][srcRank(s)]}
+const track=$('track');
+track.innerHTML=CARDS.map((c,i)=>`<article class="card" style="--c:${c.c};--k:${c.k||'#1c1733'};--mis:${c.mis}" aria-roledescription="slide" aria-label="${i+1} of ${CARDS.length}">${c.h}</article>`).join('');
+$('bars').innerHTML=CARDS.map(()=>'<i><b></b></i>').join('');
+/* cover fan */
+{const pick=['Lu Rou Fan','The Bolognese','The Emily Mariko bowl','Thai red curry','Soondubu','Shawarma night','Chicken satay'].map(f=>latest(f)).filter(Boolean);
+ const pos=[[52,2,46],[8,22,40],[46,44,42],[-6,58,36],[70,36,34],[26,-2,30],[76,70,30]];
+ $('fan').innerHTML=pick.map((m,i)=>`<div style="left:${pos[i][0]}%;top:${pos[i][1]}%;width:${pos[i][2]}%">${plate(m)}</div>`).join('')}
+let cur=0;const cards=[...track.children];
+function setCur(i){cur=Math.max(0,Math.min(cards.length-1,i));[...$('bars').children].forEach((b,j)=>b.classList.toggle('on',j<=cur));$('pos').textContent=`${cur+1} / ${cards.length}`;$('bars').style.color=CARDS[cur].k||'#1c1733'}
+function go(i){i=Math.max(0,Math.min(cards.length-1,i));track.scrollTo({left:cards[i].offsetLeft,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});setCur(i)}
+let sT;track.addEventListener('scroll',()=>{clearTimeout(sT);sT=setTimeout(()=>setCur(Math.round(track.scrollLeft/track.clientWidth)),60)},{passive:true});
+$('prev').onclick=()=>go(cur-1);$('next').onclick=()=>go(cur+1);
+track.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+$('again').onclick=()=>go(0);
+setCur(0);
+
+/* ---------- the table ---------- */
+const vp=$('vp'),st=$('stage'),dr=$('dr');
+let CELL=660;const PAD=60;let SW=0,SH=0,cols=4;const T={x:0,y:0,k:.3};let kmin=.1;
+const pos=[];
+const clusters=MON.map((_,k)=>{const ms=M.filter(m=>m.m===k);const c=84;const p=ms.map((m,i)=>{const a=i*2.39996,r=c*Math.sqrt(i+.5);return[Math.cos(a)*r,Math.sin(a)*r,m.b==='bake'||m.b==='board'?78:73]});
+ for(let it=0;it<80;it++)for(let i=0;i<p.length;i++)for(let j=i+1;j<p.length;j++){const dx=p[j][0]-p[i][0],dy=p[j][1]-p[i][1],d=Math.hypot(dx,dy)||1,mn=p[i][2]+p[j][2];if(d<mn){const s=(mn-d)/2/d;p[i][0]-=dx*s;p[i][1]-=dy*s;p[j][0]+=dx*s;p[j][1]+=dy*s}}
+ return{ms,p}});
+CELL=Math.ceil(2*Math.max(...clusters.flatMap(c=>c.p.map(q=>Math.hypot(q[0],q[1])+70)))+120);
+st.innerHTML=`<svg class="stain" id="stain"></svg>`+M.map(m=>`<button class="pl" data-i="${m.i}" aria-label="${esc(m.n)}, ${MON[m.m]}">${plateC(m)}<span class="lb">${esc(m.n)}</span></button>`).join('')+MON.map((mn,k)=>{const top=cnt(M.filter(m=>m.m===k).map(m=>m.c))[0];return `<div class="pc" data-m="${k}" style="--c:${CC[top[0]]};--r:${f1((HS(mn)%60-30)/10)}deg" role="button" tabindex="0" aria-label="Zoom to ${mn}"><b>${mn}</b><span>${byM[k]} dinner${byM[k]===1?'':'s'}, mostly ${esc(top[0])}</span></div>`}).join('');
+const pls=[...st.querySelectorAll('.pl')],pcs=[...st.querySelectorAll('.pc')];
+function layout(){const w=vp.clientWidth;cols=w<620?2:w<980?3:4;const rows=Math.ceil(12/cols);SW=cols*CELL+PAD*2;SH=rows*CELL+PAD*2;st.style.width=SW+'px';st.style.height=SH+'px';
+ clusters.forEach(({ms,p},k)=>{const cx=PAD+(k%cols+.5)*CELL,cy=PAD+(Math.floor(k/cols)+.5)*CELL+46;ms.forEach((m,i)=>{const x=cx+p[i][0],y=cy+p[i][1];pos[m.i]=[x,y];const el=pls[m.i];el.style.left=f1(x-64)+'px';el.style.top=f1(y-64)+'px'});const pc=pcs[k];pc.style.left=(cx-CELL/2+6)+'px';pc.style.top=(cy-CELL/2-10)+'px'});
+ const q=RNG(99);let s='';for(let i=0;i<14;i++){const x=q()*SW,y=q()*SH,r=26+q()*14;s+=`<path d="${blob(x,y,r,q,10,.06)}" stroke="#ff48b0" stroke-width="${f1(3+q()*3)}" fill="none" opacity=".2" stroke-dasharray="${f1(40+q()*80)} ${f1(6+q()*20)}"/>`}
+ for(let i=0;i<40;i++){const x=q()*SW,y=q()*SH;s+=`<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(1+q()*2)}" fill="#c9965a" opacity=".55"/>`}
+ const sg=$('stain');sg.setAttribute('viewBox',`0 0 ${SW} ${SH}`);sg.setAttribute('width',SW);sg.setAttribute('height',SH);sg.innerHTML=s}
+function apply(){st.style.transform=`translate(${f1(T.x)}px,${f1(T.y)}px) scale(${T.k})`;st.classList.toggle('near',T.k>.9)}
+function fitK(){return Math.min(vp.clientWidth/SW,vp.clientHeight/SH)*.97}
+function fit(){const k=fitK();kmin=k*.8;T.k=k;T.x=(vp.clientWidth-SW*k)/2;T.y=(vp.clientHeight-SH*k)/2;apply()}
+function zoomAt(px,py,f){const k=Math.max(kmin,Math.min(2.6,T.k*f));T.x=px-(px-T.x)*k/T.k;T.y=py-(py-T.y)*k/T.k;T.k=k;clampT();apply()}
+function clampT(){const w=vp.clientWidth,h=vp.clientHeight,mx=w*.5,my=h*.5;T.x=Math.min(mx,Math.max(w-SW*T.k-mx,T.x));T.y=Math.min(my,Math.max(h-SH*T.k-my,T.y))}
+let anim=0;function flyTo(x,y,k){cancelAnimationFrame(anim);const open=dr.classList.contains('open')&&vp.clientWidth>700;const cw=open?vp.clientWidth-390:vp.clientWidth;const ch=vp.clientHeight-(vp.clientWidth<=700&&dr.classList.contains('open')?0:0);
+ const tx=cw/2-x*k,ty=ch/2-y*k,s0={...T},t0=performance.now(),D=matchMedia('(prefers-reduced-motion:reduce)').matches?1:650;
+ const step=now=>{const u=Math.min(1,(now-t0)/D),e=u<.5?2*u*u:1-(-2*u+2)**2/2;T.x=s0.x+(tx-s0.x)*e;T.y=s0.y+(ty-s0.y)*e;T.k=s0.k+(k-s0.k)*e;apply();if(u<1)anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
+/* pointers */
+const P=new Map();let moved=0,downEl=null,pinch=null;
+vp.addEventListener('pointerdown',e=>{if(e.target.closest('.dr,.zb'))return;cancelAnimationFrame(anim);P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){moved=0;downEl=e.target.closest('.pl,.pc')}try{vp.setPointerCapture(e.pointerId)}catch(_){}vp.classList.add('drag');st.style.willChange='transform'});
+vp.addEventListener('pointermove',e=>{if(!P.has(e.pointerId))return;const prev=P.get(e.pointerId);P.set(e.pointerId,[e.clientX,e.clientY]);
+ if(P.size===1){const dx=e.clientX-prev[0],dy=e.clientY-prev[1];moved+=Math.abs(dx)+Math.abs(dy);T.x+=dx;T.y+=dy;clampT();apply()}
+ else if(P.size===2){const[a,b]=[...P.values()];const d=Math.hypot(a[0]-b[0],a[1]-b[1]),mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;const r=vp.getBoundingClientRect();if(pinch){T.x+=mx-pinch.mx;T.y+=my-pinch.my;zoomAt(mx-r.left,my-r.top,d/pinch.d)}pinch={d,mx,my};moved+=99}});
+const up=e=>{if(!P.has(e.pointerId))return;P.delete(e.pointerId);if(P.size<2)pinch=null;if(P.size===0){vp.classList.remove('drag');st.style.willChange='auto';if(moved<6&&downEl){if(downEl.classList.contains('pl'))select(+downEl.dataset.i,false);else zoomMonth(+downEl.dataset.m)}downEl=null}};
+vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+st.addEventListener('click',e=>{if(e.detail!==0)return;const b=e.target.closest('.pl');if(b)select(+b.dataset.i,true)});
+st.addEventListener('keydown',e=>{const pc=e.target.closest('.pc');if(pc&&(e.key==='Enter'||e.key===' ')){e.preventDefault();zoomMonth(+pc.dataset.m)}});
+let hT;vp.addEventListener('wheel',e=>{if(e.target.closest('.dr'))return;if(e.ctrlKey||e.metaKey){e.preventDefault();const r=vp.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-Math.max(-60,Math.min(60,e.deltaY))*.008))}else{$('hint').classList.add('on');clearTimeout(hT);hT=setTimeout(()=>$('hint').classList.remove('on'),900)}},{passive:false});
+vp.addEventListener('dblclick',e=>{if(e.target.closest('.dr,.zb'))return;const r=vp.getBoundingClientRect();zoomAt(e.clientX-r.left,e.clientY-r.top,1.8)});
+$('zin').onclick=()=>zoomAt(vp.clientWidth/2,vp.clientHeight/2,1.5);$('zout').onclick=()=>zoomAt(vp.clientWidth/2,vp.clientHeight/2,1/1.5);$('zfit').onclick=()=>{closeDr();fit()};
+function zoomMonth(k){const cx=PAD+(k%cols+.5)*CELL,cy=PAD+(Math.floor(k/cols)+.5)*CELL;flyTo(cx,cy,Math.min(vp.clientWidth,vp.clientHeight)/CELL*.95)}
+/* drawer */
+const sim=(a,b)=>{const A=new Set(a.t),B=new Set(b.t);let i=0;A.forEach(x=>B.has(x)&&i++);return i/(A.size+B.size-i||1)};
+let selI=-1;
+function select(i,fly=true){selI=i;const m=M[i];pls.forEach(p=>p.classList.toggle('sel',+p.dataset.i===i));
+ const sibs=m.f?famOf(m.f):[];const cos=M.filter(x=>x!==m&&(!m.f||x.f!==m.f)).map(x=>[x,sim(m,x)]).sort((a,b)=>b[1]-a[1])[0];
+ const tl=sibs.length>1?`<div><h4>${esc(m.f)}: cooked ${sibs.length} times</h4><div class="sibs">${sibs.map(x=>`<button data-j="${x.i}" aria-current="${x===m}">${plate(x)}<span>${MS[x.m]}</span></button>`).join('')}</div></div>`:`<p>Cooked once this year. A one-off.</p>`;
+ dr.innerHTML=`<button class="x" id="drx" aria-label="Close">&#215;</button><div class="hd">${plate(m)}</div><div class="bd"><h3>${esc(m.n)}</h3><div class="meta"><span>${MON[m.m]}</span><span class="cu" style="--c:${CC[m.c]}">${esc(m.c)}</span><span>${m.s==='From memory'?'From memory, no recipe':'Recipe: '+esc(m.s)}</span></div>${tl}<div><h4>On the plate</h4><div class="tags">${m.t.map(t=>`<button data-t="${esc(t)}">${esc(t)}</button>`).join('')}</div></div>${cos&&cos[1]>0?`<p>Closest cousin on the table: <a href="#table" data-j="${cos[0].i}" style="color:inherit">${esc(cos[0].n)}</a> (${MON[cos[0].m]}).</p>`:''}<div class="pn"><button data-j="${(i-1+N)%N}">&#8592; Previous dinner</button><button data-j="${(i+1)%N}">Next dinner &#8594;</button></div></div>`;
+ dr.classList.add('open');dr.setAttribute('aria-hidden','false');dr.scrollTop=0;
+ if(fly){const[x,y]=pos[i];flyTo(x,y,Math.max(T.k,1.15))}else{const[x,y]=pos[i];const sx=T.x+x*T.k;if(vp.clientWidth>700&&sx>vp.clientWidth-400)flyTo(x,y,T.k)}}
+function closeDr(){dr.classList.remove('open');dr.setAttribute('aria-hidden','true');pls.forEach(p=>p.classList.remove('sel'));selI=-1}
+dr.addEventListener('click',e=>{if(e.target.closest('#drx')){closeDr();return}const j=e.target.closest('[data-j]');if(j){e.preventDefault();select(+j.dataset.j,true);return}const t=e.target.closest('[data-t]');if(t){$('q').value=t.dataset.t;filt()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&selI>=0)closeDr();if(selI>=0&&document.activeElement&&vp.contains(document.activeElement)){if(e.key==='ArrowRight')select((selI+1)%N);if(e.key==='ArrowLeft')select((selI-1+N)%N)}});
+/* filters */
+const on=new Set();let repOnly=false;
+$('chips').innerHTML=`<button class="chip" id="rep" aria-pressed="false">Only repeats</button>`+byC.map(([c,n])=>`<button class="chip" data-c="${esc(c)}" aria-pressed="false"><i style="--c:${CC[c]}"></i>${esc(c)} ${n}</button>`).join('');
+$('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;if(b.id==='rep'){repOnly=!repOnly;b.setAttribute('aria-pressed',repOnly)}else{const c=b.dataset.c;on.has(c)?on.delete(c):on.add(c);b.setAttribute('aria-pressed',on.has(c))}filt()});
+const famN=Object.fromEntries(fams);
+function filt(){const q=$('q').value.trim().toLowerCase();let n=0;M.forEach(m=>{const ok=(!on.size||on.has(m.c))&&(!repOnly||(m.f&&famN[m.f]>1))&&(!q||m.n.toLowerCase().includes(q)||m.t.some(t=>t.includes(q))||m.c.toLowerCase().includes(q));pls[m.i].classList.toggle('dim',!ok);if(ok)n++});
+ $('cnt').textContent=n===N?`Showing all ${N} dinners`:`${n} of ${N} dinners match${q?` "${q}"`:''}`}
+$('q').addEventListener('input',filt);
+layout();fit();filt();
+new ResizeObserver(()=>{const c0=cols;layout();if(c0!==cols||selI<0)fit()}).observe(vp);
+
+/* ---------- almanac ---------- */
+const CAT2={protein:['chicken','beef','pork','salmon','sausage','shrimp','tofu','egg'],starch:['rice','pasta','bread','potato','noodles'],flavour:['soy sauce','chili','coconut milk','garam masala','parmesan','sichuan pepper','gochujang','miso','kimchi','yogurt'],veg:['tomato','lettuce','cabbage','cucumber','avocado','kale']};
+const CCol={protein:'#ff48b0',starch:'#ffb511',flavour:'#f15060',veg:'#00a95c'};
+const catOf=t=>Object.keys(CAT2).find(k=>CAT2[k].includes(t))||'veg';
+const AL=byI.filter(([t])=>!['garlic','fish sauce','cream','basil'].includes(t)).slice(0,20);
+const mx=Math.max(...AL.flatMap(([t])=>MON.map((_,k)=>M.filter(m=>m.m===k&&m.t.includes(t)).length)));
+$('alm').innerHTML=`<div class="hdr">Ingredient</div>${MS.map(x=>`<div class="hdr">${x[0]}</div>`).join('')}<div class="hdr">All</div>`+AL.map(([t,n])=>`<button class="nm" data-t="${esc(t)}">${esc(t)}</button>${MON.map((_,k)=>{const v=M.filter(m=>m.m===k&&m.t.includes(t)).length;return `<div class="cell" title="${esc(t)}, ${MS[k]}: ${v}">${v?`<i style="--c:${CCol[catOf(t)]};--s:${f1(Math.sqrt(v/mx))}"></i>`:''}</div>`}).join('')}<div class="tot">${n}</div>`).join('');
+$('akey').innerHTML=Object.entries(CCol).map(([k,c])=>`<span><i style="--c:${c}"></i>${k}</span>`).join('');
+$('alm').addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(!b)return;$('q').value=b.dataset.t;filt();closeDr();fit();$('table').scrollIntoView({behavior:'smooth'})});
+
+/* ---------- lazy susan ---------- */
+const POOL=fams.filter(([f,n])=>!CAT.has(f)&&n>1).map(([f])=>latest(f));
+let set8=POOL.slice(0,8),rotA=0,pick=null;
+function drawSus(){const R0=158;$('rot').innerHTML=`<svg viewBox="-260 -260 520 520"><circle cx="8" cy="10" r="248" fill="url(#ht)" opacity=".5"/><circle r="248" fill="#c98b4a"/><circle r="248" fill="url(#wd)"/><circle r="238" fill="none" stroke="#a86d33" stroke-width="3"/><circle r="40" fill="#a86d33"/><circle r="30" fill="#c98b4a" stroke="#8a5a2a" stroke-width="2"/>${set8.map((m,i)=>{const a=i/8*360-90;return `<g transform="rotate(${a}) translate(${R0} 0) rotate(${-a})"><g transform="translate(-72 -72) scale(1.2)">${plate(m,0).replace('<svg ','<svg width="120" height="120" ')}</g></g>`}).join('')}</svg>`}
+drawSus();
+$('spin').onclick=()=>{const w=set8.map(m=>/soup|curry/.test(m.b)?2:1),tot=w.reduce((a,b)=>a+b);let r=Math.random()*tot,i=0;while(r>w[i]){r-=w[i];i++}pick=set8[i];
+ const target=-(i/8*360);const base=Math.ceil(rotA/360)*360;rotA=base+360*4+((target%360)+360)%360;$('rot').style.transform=`rotate(${rotA}deg)`;$('res').innerHTML='<b>Spinning…</b><p>&nbsp;</p>';$('goto').hidden=true;
+ const D=matchMedia('(prefers-reduced-motion:reduce)').matches?0:3400;setTimeout(()=>{const a=famOf(pick.f);$('res').innerHTML=`<b>Tonight: ${esc(pick.n)}</b><p>You've made it ${a.length} times this year, most recently in ${MON[a[a.length-1].m]}. ${esc(pick.c)}, ${pick.s==='From memory'?'from memory':'via '+esc(pick.s)}.</p>`;$('goto').hidden=false},D)};
+$('shuf').onclick=()=>{const p=[...POOL];for(let i=p.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[p[i],p[j]]=[p[j],p[i]]}set8=p.slice(0,8);rotA=0;$('rot').style.transition='none';$('rot').style.transform='rotate(0deg)';void $('rot').offsetWidth;$('rot').style.transition='';drawSus();$('res').innerHTML='<b>Fresh dishes loaded.</b><p>Give it a spin.</p>';$('goto').hidden=true};
+$('goto').onclick=()=>{if(!pick)return;$('table').scrollIntoView({behavior:'smooth'});setTimeout(()=>select(pick.i,true),400)};
+$('colo').textContent=`${N} dinners · ${byC.length} cuisines · ${byI.length} ingredients · ${fams.filter(f=>f[1]>1).length} dishes cooked more than once.`;
+}
+</script>
+</body>
+</html>
